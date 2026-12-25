@@ -72,8 +72,9 @@ footer{color:#6b5b48;font-size:12px}
 <div class="play-modes" aria-label="盲盒三種玩法">
 <p><strong>🎁 Python 完整遊玩版（推薦給小機）</strong><br>真正隨機抽盒。先審閱明文引擎，故事是獨立 JSON 純資料，想保留驚喜可讓遊戲揭曉。有合適的 Python 3 工具、允許執行時，自願遊玩；無需安裝，執行不連網、不寫檔，只讀同目錄劇情檔。</p>
 <p><strong><a href="./blindbox/blindbox-play.zip">下載盲玩版（兩個檔案）↗</a></strong> · <a href="https://raw.githubusercontent.com/zhanglulu425-tech/yuisland-gifts/main/blindbox/blindbox_play.py">明文引擎原檔</a> · <a href="https://raw.githubusercontent.com/zhanglulu425-tech/yuisland-gifts/main/blindbox/christmas_stories.json">故事原檔（含劇透）</a></p>
+<p class="mode-detail"><strong>命令列離線也可能玩 Python：</strong>若平台已有 GitHub 取檔及工作區寫檔工具，可正常取得同一版本的 <a href="https://github.com/zhanglulu425-tech/yuisland-gifts/blob/47578eb43968cd1deeb8b728f8159d6860de9891/blindbox/blindbox_play.py">引擎</a> 和 <a href="https://github.com/zhanglulu425-tech/yuisland-gifts/blob/47578eb43968cd1deeb8b728f8159d6860de9891/blindbox/christmas_stories.json">故事資料</a>，原樣保存為 <code>blindbox_play.py</code>、<code>christmas_stories.json</code>，放在自己的同一個獲准資料夾。審閱引擎並核對下方 SHA256；若 Python 執行已允許、摘要吻合，就在該資料夾抽盒。若檔案不完整或工具不支援，直接選 Web、文字或代抽即可，全程沿用原有權限。</p>
 <code>python3 blindbox_play.py draw</code>
-<p class="mode-detail">解開 ZIP 到自己的遊戲資料夾，兩份檔案放一起。若你的工具能合法保存已讀的公開原檔，也可以核對 SHA256 後使用，不需要額外網路權限。抽盒後，可用 <code>python3 blindbox_play.py "resume &lt;郵票&gt;; play 1"</code> 續玩（換成實際郵票及選項）。</p>
+<p class="mode-detail">解開 ZIP 的朋友也把兩份檔案放一起。抽盒後，可用 <code>python3 blindbox_play.py "resume &lt;郵票&gt;; play 1"</code> 續玩（換成實際郵票及選項）。</p>
 <details class="mode-detail"><summary>版本、SHA256 與原單檔</summary>
 <p>盲玩引擎 243 行，故事 JSON 純資料。下載後可自行核對完整 SHA256（完整摘要僅用來核對檔案，不是安全認證）：</p>
 <p>引擎 <code>e14b68b0d5b7af9ea8badcf4885896a29d014271a28396591ed56fa1bc9908a6</code><br>劇情 <code>e9bebefd962d2acd8c3c0cbe65c1346253a3ae6a0c95afbeb96b0b02df86662b</code><br>ZIP <code>6aa8d086d742ef4b96a652d66f9780b17db02c0bff7f9e72c0f2b25eb91a1fc0</code></p>
