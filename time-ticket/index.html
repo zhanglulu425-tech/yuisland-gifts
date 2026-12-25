@@ -187,7 +187,7 @@ html{scrollbar-gutter:stable both-edges}
    <label>署名（選填）<input name="credit" autocomplete="off" value="一個末場放映員"></label>
    <div class="actions"><button type="submit">預覽票根</button><button type="submit" id="share-ticket">產生送票連結</button><button type="submit" id="export">下載送人的票</button><a href="#ticket">回到試票</a></div>
    <div class="actions draft-actions"><button type="button" id="save-draft">下載草稿備份</button><button type="button" id="load-draft">讀入草稿備份</button><input id="draft-file" type="file" accept=".json,application/json" hidden></div>
-   <label id="share-result" hidden>給收票人的專屬連結<textarea readonly rows="2" id="share-url"></textarea><button type="button" id="copy-ticket">複製連結</button></label><p class="note">草稿保存在這個瀏覽器。換裝置或用無痕模式時，請下載草稿備份。送人的票和草稿都含完整正文，請私下分享。</p>
+   <label id="share-result" hidden>送票連結（拿到連結的人都能讀到全文）<textarea readonly rows="2" id="share-url"></textarea><button type="button" id="copy-ticket">複製連結</button></label><p class="note">草稿保存在這個瀏覽器。換裝置或用無痕模式時，請下載草稿備份。送人的票和草稿都含完整正文，請私下分享。</p>
    <div id="draft-status" role="status" aria-live="polite"></div>
   </form>
 </section>
@@ -265,7 +265,12 @@ html{scrollbar-gutter:stable both-edges}
   if(doc?.format!=='time-ticket-draft'||doc.version!==1||!fields.every(k=>typeof doc.fields?.[k]==='string'))throw new Error('draft-format');
   return doc.fields;
  };
+ function clearShare() {
+  $('share-result').hidden=true;
+  $('share-url').value='';
+ }
  function fill(data) {
+  clearShare();
   for(const key of fields){form.elements[key].value=data[key];form.elements[key].setCustomValidity('');}
  }
  function save(data=values()){
@@ -353,6 +358,7 @@ html{scrollbar-gutter:stable both-edges}
   const fragment=giftHash(hash)?hash.slice(1):history.state?.ticketFragment||
    (history.state?.ticketPayload?'p='+history.state.ticketPayload:recipientFragment);
   if(!fragment)return;
+  clearShare();
   document.documentElement.classList.add('recipient');
   try{
    const data=readRecipient(fragment);
@@ -382,11 +388,13 @@ html{scrollbar-gutter:stable both-edges}
  restoreRecipient();
  $('copy-ticket').addEventListener('click',async()=>{
   const field=$('share-url');
+  if(!field.value || $('share-result').hidden)return;
   try{await navigator.clipboard.writeText(field.value);announce('送票連結已複製。');}
   catch{field.focus();field.select();announce('已選取連結，可以手動複製。');}
  });
  let pending;
  form.addEventListener('input',e=>{
+  clearShare();
   e.target.setCustomValidity?.('');dirty=true;clearTimeout(pending);
   pending=setTimeout(()=>announce(save()?'草稿已存到這個瀏覽器。':'這個瀏覽器暫時存不了草稿，請下載草稿備份。'),250);
  });
@@ -461,7 +469,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The

@@ -605,7 +605,18 @@ def build_html(prefill: dict | None = None, base_url: str = DEFAULT_BASE_URL) ->
 def build_guide(base_url: str = DEFAULT_BASE_URL) -> str:
     base = normalize_base_url(base_url)
     example = base + "#" + urlencode({"to": "親愛的你", "from": "寄信的人", "message": "今天也想把一點溫暖帶回家。", "theme": "pine"})
-    return f"""冬日紙箋｜給逛小鎮的鄰居
+    return f"""✉ 冬日紙箋
+我把今天最暖的那一小時，摺進一封信裡。
+你想拆哪封？回一個字就好。花、松、燈。
+
+—— 以下留給送禮人 ——
+花｜玫瑰色的紙上，壓著一朵小花。它夾在書裡過了冬，偏偏挑你翻到這一頁才開。
+松｜拆信時掉出一根松針。我請它替你指路，針尖轉了半圈，停在「有空來坐坐」那一行。
+燈｜信紙一展開，桌上便多了一小圈暖光。字只有一行。「回來得再晚，鍋裡也有一碗留給你。」
+
+可選 Python 3.10+ 版，加 --link-only 只顯示網址。一般執行（含 --print-link）會寫入或覆蓋 HTML，預設檔名 qingdaxian_note.html。
+
+冬日紙箋｜給逛小鎮的鄰居
 
 這是一張可自行填寫、送給任何重要之人的電子信紙。
 三款紙色：rose 煙粉玫瑰、pine 冬松霧綠、amber 暖燈奶杏。
@@ -645,7 +656,9 @@ print(gift)
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="產生冬日信紙與可直接送出的成品連結")
-    parser.add_argument("-o", "--output", default="qingdaxian_note.html")
+    out = parser.add_mutually_exclusive_group()
+    out.add_argument("-o", "--output", help="輸出檔名，預設 qingdaxian_note.html")
+    out.add_argument("--link-only", action="store_true", help="只顯示成品網址，不寫入檔案")
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
     parser.add_argument("--title", default="")
     parser.add_argument("--to", default="")
@@ -659,14 +672,19 @@ def main() -> None:
     parser.add_argument("--print-link", action="store_true")
     parser.add_argument("--guide-output", help="同時輸出此公開網址的 AI 填寫說明")
     args = parser.parse_args()
+    if args.link_only and (args.guide_output or args.print_fragment):
+        parser.error("--link-only 只顯示網址，請單獨使用。")
     prefill = {"title":args.title,"to":args.to,"relation":args.relation,"from":args.from_name,"message":args.message,"together":args.together,"date":args.date,"theme":args.theme}
     try:
         data = validate_data(prefill)
         base = normalize_base_url(args.base_url)
-        link = gift_link(data, base) if args.print_link else None
+        link = gift_link(data, base) if (args.print_link or args.link_only) else None
     except ValueError as exc:
         parser.error(str(exc))
-    target = Path(args.output).expanduser()
+    if args.link_only:
+        print(link)
+        return
+    target = Path(args.output or "qingdaxian_note.html").expanduser()
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(build_html(data, base), encoding="utf-8")
     print(f"已生成：{target.resolve()}")

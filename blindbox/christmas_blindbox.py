@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""聖誕盲盒 v3.7 · 冬日回郵小玩具
+"""聖誕盲盒 v3.8 · 冬日回郵小玩具
 給收到禮物的朋友：可以閱讀原始碼，再自行選擇是否用 Python 執行 draw。
 如果暫時沒有執行環境，就請寄件人幫忙拆一盒；月亮郵差會在這裡等你。
 只用 Python 3 標準庫，無網路、不讀寫任何外部檔案。
@@ -10,6 +10,7 @@
 郵票末尾的 ~rN 是重抽小彩蛋的進度，跨程序可續接，與抽籤驗算無關。
 
 python christmas_blindbox.py draw
+python christmas_blindbox.py "draw; envelope"
 python christmas_blindbox.py "<上一次郵票>; play; play"
 python christmas_blindbox.py "resume <剛才回印的郵票>; note 一句想說的話"
 python christmas_blindbox.py "draw; redraw; play; play; card; note 聖誕快樂"
@@ -169,7 +170,7 @@ class Box:
         key=words[0].lower() if words else ""
         arg=words[1].strip() if len(words)>1 else ""
         if key=="help":
-            return "look 查看｜draw 拆盒｜redraw 再拆一盒｜play 1/2/3 或動作名｜連續動作用分號｜note 一句話（最後輸入，可有分號）｜card 小卡｜echo 郵票或整張票根｜verify 郵票驗算｜resume 郵票"
+            return "look 查看｜draw 拆盒｜envelope 代抽小卡｜redraw 再拆一盒｜play 1/2/3 或動作名｜連續動作用分號｜note 一句話（最後輸入，可有分號）｜card 小卡｜echo 郵票或整張票根｜verify 郵票驗算｜resume 郵票"
         if key in ("echo","verify"):
             try: n,mark,hist,redraws=parse_ticket(arg)
             except HandpaintedTicket as e: return ticket_reply(e)
@@ -210,6 +211,13 @@ class Box:
         if key=="look":
             return self.show() if self.n is not None else f"🎄 {SENDER} 給 {RECIPIENT}｜四款常規與一個隱藏款。輸入 draw，看看郵差帶了什麼。"
         if self.n is None: return "先 draw 拆開你的小禮物。"
+        if key=="envelope":
+            if self.history:
+                return "這一盒已經玩過。代抽小卡用剛抽到、還沒選動作的盒子。"
+            g=self.gift
+            options="　".join(f"{i}. {a[1]}" for i,a in enumerate(g["actions"],1))
+            label="寄件人代抽" if len(self.mark)==49 else "舊版續玩"
+            return f"✉ {label}｜{g['name']}\n{g['opening']}\n{options}\n喜歡哪個動作？回個數字，我把下一幕送來。"
         if key=="status": return self.gift["name"]+"｜動作足跡："+(self.history or "還沒玩")+"｜"+self.token()
         if key=="card": return f"💌 {SENDER} → {RECIPIENT}\n{CARD}\n紀念物：{self.gift['keepsake']}"
         if key=="note":
@@ -224,11 +232,11 @@ class Box:
                 i=next((i for i in range(3) if str(i+1) not in self.history),0)
             elif arg in ("1","2","3"): i=int(arg)-1
             else:
-                i=next((i for i,a in enumerate(self.gift["actions"]) if a[0]==arg.lower()),None)
+                i=next((i for i,a in enumerate(self.gift["actions"]) if arg.lower() in a[:2]),None)
                 if i is None: return self.menu()
             return self.play(i)
         if key in ("1","2","3"): return self.play(int(key)-1)
-        i=next((i for i,a in enumerate(self.gift["actions"]) if a[0]==key),None)
+        i=next((i for i,a in enumerate(self.gift["actions"]) if key in a[:2]),None)
         return self.play(i) if i is not None else "輸入 help 看指令。"
     def cmd(self,commands):
         # note 和 echo 是末端指令，保留後面的原文（包括分號）。
@@ -264,7 +272,7 @@ def cmd(commands): return _box.cmd(commands)
 def cli_commands(args):
     if len(args)==1: return args[0]
     commands=[]
-    names={a[0] for g in GIFTS for a in g["actions"]}
+    names={label for g in GIFTS for a in g["actions"] for label in a[:2]}
     i=0
     while i<len(args):
         a=args[i]; low=a.lower()

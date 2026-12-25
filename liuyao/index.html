@@ -96,6 +96,8 @@ button:focus-visible,textarea:focus-visible{outline:2px solid #e6a85c;outline-of
 .slip-action{position:relative;min-width:44px;min-height:44px;padding:5px 8px;border:0;border-radius:8px;background:transparent;color:#644530;font:650 .875rem/1.25 var(--sans)}
 .slip-action:hover,.slip-action:focus-visible{background:#b7884c24}
 .slip-action:active{background:#b7884c38}
+.copy-option{display:flex;align-items:center;justify-content:flex-end;gap:6px;color:#644530;font:500 .82rem/1.4 var(--sans);min-height:36px;cursor:pointer}
+.copy-option input{width:17px;height:17px;accent-color:#87512f}
 .copybox{margin-top:4px;width:100%;min-height:105px;border:1px solid #b39470;border-radius:7px;padding:8px;background:#fff7e9;color:#322620;font:1rem/1.5 var(--sans)}
 .copybox:focus-visible{outline-color:#7d3e2c}
 .question-tab,.return-mark{display:inline-grid;place-items:center;min-width:44px;min-height:44px;padding:4px;border:0;border-radius:50%;background:transparent;color:var(--gold);line-height:1}
@@ -211,6 +213,7 @@ button:focus-visible,textarea:focus-visible{outline:2px solid #e6a85c;outline-of
 </header>
 <div class="hex-list" id="hex-list"></div>
 <ol class="lines" id="lines" reversed aria-label="爻位，上爻到初爻"></ol>
+<label class="copy-option" id="copy-option" hidden><input type="checkbox" id="include-question" autocomplete="off">複製時附上問事簽</label>
 <div class="controls">
 <button type="button" class="question-tab slip-question" data-question-tab aria-label="問事簽" aria-haspopup="dialog" aria-controls="question-dialog"><svg viewBox="206 103 713 1139" width="713" height="1139" aria-hidden="true" focusable="false"><image href="./question-folded.webp" width="1122" height="1402" clip-path="url(#question-fold-outline)"/></svg><span class="note-dot" aria-hidden="true" hidden></span></button>
 <button class="slip-action" type="button" id="copy">複製</button>
@@ -232,7 +235,7 @@ button:focus-visible,textarea:focus-visible{outline:2px solid #e6a85c;outline-of
  <textarea id="question-text" placeholder="⋯" maxlength="240" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="question-local"></textarea>
  <form class="coin-seat" method="dialog"><button id="question-close" class="coin-close" type="submit" value="fold" aria-label="點上蓋或銅錢收簽"></button></form>
  </div>
- <span class="sr" id="question-local">文字只留在這個分頁</span>
+ <span class="sr" id="question-local">問句留在這個分頁。另行勾選後，複製卦單才會附上問句。</span>
 </dialog>
 <div id="spoken" class="sr" aria-live="polite" aria-atomic="true"></div>
 </main>

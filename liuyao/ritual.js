@@ -38,6 +38,7 @@ if(typeof document!=='undefined'){
  const device=el('device'), resultScroll=el('result-scroll'), resultTitle=el('result-title');
  const restArt=el('rest-art'), settledArt=el('settled-art'), motionArt=el('motion-art'), windFrames=el('wind-frames');
  const noteDialog=el('question-dialog'), noteText=el('question-text');
+ const includeQuestion=el('include-question');
  const noteTabs=[...document.querySelectorAll('[data-question-tab]')], notePaper=el('question-paper'), noteTitle=el('question-title');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const space=document.documentElement.dataset.ritualSpace==='annex'?'annex':'public';
@@ -85,7 +86,7 @@ if(typeof document!=='undefined'){
  noteText.addEventListener('input',()=>{
    try{if(noteText.value)sessionStorage.setItem(noteKey,noteText.value);else sessionStorage.removeItem(noteKey);}catch{}
    noteIndicator();
-   field.value='';field.hidden=true;
+   resetConsent();
  });
  noteDialog.addEventListener('click',event=>{
    if(event.target!==noteDialog)return;
@@ -143,6 +144,7 @@ if(typeof document!=='undefined'){
      place.textContent=r.position;type.textContent=r.name+(r.moving?'・動':'');if(r.moving)type.className='is-moving';
      row.append(place,mark(r.bit),type);lines.append(row);
    }
+   resetConsent();
    readySlip={outcome,timestamp};
    el('turn-label').textContent='看卦單';
    spoken.textContent='卦成了，本卦'+base.title+'。'+el('moves').textContent;
@@ -174,6 +176,17 @@ if(typeof document!=='undefined'){
    if(reduced.matches)finish();else setTimeout(finish,1670);
  });
  let copyFeedbackTimer;
+ function clearPreview(){
+   field.hidden=true;field.value='';announceCopy('複製','');
+ }
+ function resetConsent(){
+   includeQuestion.checked=false;
+   el('copy-option').hidden=!noteText.value.trim();
+   clearPreview();
+ }
+ includeQuestion.addEventListener('change',clearPreview);
+ window.addEventListener('pageshow',resetConsent);
+ const includedNote=()=>includeQuestion.checked ? noteText.value : '';
  function announceCopy(label,message){
    clearTimeout(copyFeedbackTimer);
    copy.textContent=label;el('copied').textContent=message;
@@ -187,15 +200,15 @@ if(typeof document!=='undefined'){
  copy.addEventListener('click',async()=>{
    const reading=readySlip;
    if(!reading)return;
-   const question=noteText.value;
+   const question=includedNote();
    const text=slipText(reading.outcome,reading.timestamp,question);
    try{
      if(!navigator.clipboard)throw new Error('Clipboard unavailable');
      await navigator.clipboard.writeText(text);
-     if(readySlip!==reading||noteText.value!==question)return;
+     if(readySlip!==reading||includedNote()!==question)return;
      field.hidden=true;announceCopy('已複製','卦單已複製');
    }catch{
-     if(readySlip!==reading||noteText.value!==question||result.hidden)return;
+     if(readySlip!==reading||includedNote()!==question||result.hidden)return;
      showManualCopy(text);announceCopy('長按複製','已選取卦單，可以長按複製');
    }
  });
@@ -204,7 +217,7 @@ if(typeof document!=='undefined'){
      // End the imported reading before the next cast; reload will not resurrect it.
      try{history.replaceState(history.state,'',location.pathname+location.search);}catch{}
    }
-   readySlip=null;field.value='';field.hidden=true;announceCopy('複製','');spoken.textContent='';
+   readySlip=null;resetConsent();spoken.textContent='';
    el('lines').replaceChildren();el('hex-list').replaceChildren();
    el('turn-label').textContent='起卦';setPhase('rest');showDevice();
  });

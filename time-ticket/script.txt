@@ -1,0 +1,198 @@
+(() => {
+ const $ = id => document.getElementById(id);
+ const form = $('compose');
+ const defaultEnding = $('ending-note').textContent;
+ const fields=['title','when','where','cast','story','ending','credit'];
+ const storageKey='time-ticket:draft:v1:'+location.pathname;
+ let dirty=false;
+ const announce=message=>{$('draft-status').textContent=message;};
+ const values=()=>Object.fromEntries(fields.map(k=>[k,form.elements[k].value]));
+ const pack=data=>JSON.stringify({format:'time-ticket-draft',version:1,fields:data});
+ const unbox=raw=>{
+  const doc=JSON.parse(raw);
+  if(doc?.format!=='time-ticket-draft'||doc.version!==1||!fields.every(k=>typeof doc.fields?.[k]==='string'))throw new Error('draft-format');
+  return doc.fields;
+ };
+ function clearShare() {
+  $('share-result').hidden=true;
+  $('share-url').value='';
+ }
+ function fill(data) {
+  clearShare();
+  for(const key of fields){form.elements[key].value=data[key];form.elements[key].setCustomValidity('');}
+ }
+ function save(data=values()){
+  try {
+   localStorage.setItem(storageKey,pack(data));dirty=false;return true;
+  } catch {
+   dirty=true;return false;
+  }
+ }
+ function download(body,mime,name){
+  const file=new Blob([body],{type:mime});
+  const link=document.createElement('a'), url=URL.createObjectURL(file);
+  try{link.href=url;link.download=name;document.body.append(link);link.click();}
+  finally{link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+ }
+ form.elements.story.value = document.querySelector('.story').textContent;
+ try {
+  const raw=localStorage.getItem(storageKey);
+  if(raw!==null){fill(unbox(raw));announce('已恢復這個瀏覽器裡的草稿。');}
+ }catch{announce('這次讀不到本機草稿。手邊有備份的話，可以直接讀入。');}
+ const refreshOverflow=()=>{
+  if(location.hash==='#letter'||location.hash==='#draft')return;
+  if([...document.querySelectorAll('#ticket-title,.ticket-meta dd')].some(el=>el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1))$('full-ticket').hidden=false;
+ };
+ addEventListener('hashchange',refreshOverflow);
+ addEventListener('resize',refreshOverflow);
+ document.fonts?.ready.then(refreshOverflow);
+ function apply(data=values(),check=true) {
+  if(check)for(const key of ['title','when','where','cast','story']) {
+   if(!data[key].trim()) {
+    form.elements[key].setCustomValidity('請填寫這一欄');
+    form.elements[key].reportValidity();
+    return false;
+   }
+  }
+  for(const key of ['title','when','where','cast']) $('ticket-'+key).textContent=data[key];
+  $('screen-title').textContent=data.title;
+  document.querySelectorAll('[data-full]').forEach(el=>{el.textContent=data[el.dataset.full]});
+  const widthUnits=t=>Array.from(t).reduce((n,c)=>n+(/[\x00-\x7f]/.test(c)?0.62:1),0);
+  $('full-ticket').hidden=!(widthUnits(data.title)>8 || ['when','where','cast'].some(k=>widthUnits(data[k])>7));
+  $('full-ticket').open=false;
+  $('ticket-title').classList.toggle('long',Array.from(data.title).length>14);
+  document.querySelector('.story').textContent=data.story;
+  $('ending-note').textContent=data.ending.trim() ? data.ending : defaultEnding;
+  const byline=document.querySelector('.byline');
+  byline.textContent=data.credit;
+  byline.hidden=!data.credit.trim();
+  document.querySelector('.ending').open=false;
+  document.querySelector('.film-box').open=false;
+  return true;
+ }
+ const encoder=new TextEncoder();
+ function encode(data){
+  const bytes=encoder.encode(pack(data));
+  let binary='';
+  for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+  return btoa(binary).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+ }
+ function decode(token){
+  if(!/^[a-zA-Z0-9_-]+$/.test(token))throw Error('link-format');
+  const binary=atob(token.replaceAll('-','+').replaceAll('_','/'));
+  const json=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(binary,x=>x.charCodeAt(0)));
+  const data=unbox(json);
+  if(!['title','when','where','cast','story'].every(k=>data[k].trim()))throw Error('missing-required-field');
+  return data;
+ }
+ function readRecipient(fragment){
+  if(fragment.startsWith('p='))return decode(fragment.slice(2));
+  // URLSearchParams decodes once. Reject broken escapes/UTF-8 instead of
+  // silently replacing them, and reject ambiguous or incomplete field lists.
+  decodeURIComponent(fragment);
+  if(fragment.split('&').some(pair=>pair.indexOf('=')<1))throw Error('link-format');
+  const data=Object.fromEntries(fields.map(k=>[k,''])), seen=new Set();
+  for(const [key,value] of new URLSearchParams(fragment)){
+   if(!fields.includes(key)||seen.has(key))throw Error('link-field');
+   seen.add(key);data[key]=value;
+  }
+  if(!['title','when','where','cast','story'].every(k=>data[k].trim()))throw Error('missing-required-field');
+  return data;
+ }
+ const giftHash=hash=>hash!==''&&!['#ticket','#letter','#draft'].includes(hash);
+ let recipientFragment;
+ function restoreRecipient(){
+  const hash=location.hash;
+  const fragment=giftHash(hash)?hash.slice(1):history.state?.ticketFragment||
+   (history.state?.ticketPayload?'p='+history.state.ticketPayload:recipientFragment);
+  if(!fragment)return;
+  clearShare();
+  document.documentElement.classList.add('recipient');
+  try{
+   const data=readRecipient(fragment);
+   recipientFragment=fragment;
+   history.replaceState({ticketFragment:fragment},'');
+   $('link-error')?.remove();
+   document.documentElement.classList.remove('invalid-ticket');
+   apply(data,false);
+   refreshOverflow();
+  }catch{
+   recipientFragment=undefined;
+   history.replaceState({ticketFragment:fragment},'');
+   document.documentElement.classList.add('invalid-ticket');
+   if(!$('link-error')){
+    const notice=document.createElement('p');
+    notice.id='link-error';notice.setAttribute('role','status');
+    notice.style.cssText='grid-row:2;color:#f5deb7;text-align:center;margin:0 0 1rem;padding:0 1rem';
+    notice.textContent='這張票的連結不完整，請向送票的人索取完整連結或票根檔案。';
+    document.querySelector('.cover').append(notice);
+   }
+  }
+ }
+ addEventListener('hashchange',()=>{
+  if(giftHash(location.hash)){restoreRecipient();}
+  else if(recipientFragment){history.replaceState({ticketFragment:recipientFragment},'');}
+ });
+ restoreRecipient();
+ $('copy-ticket').addEventListener('click',async()=>{
+  const field=$('share-url');
+  if(!field.value || $('share-result').hidden)return;
+  try{await navigator.clipboard.writeText(field.value);announce('送票連結已複製。');}
+  catch{field.focus();field.select();announce('已選取連結，可以手動複製。');}
+ });
+ let pending;
+ form.addEventListener('input',e=>{
+  clearShare();
+  e.target.setCustomValidity?.('');dirty=true;clearTimeout(pending);
+  pending=setTimeout(()=>announce(save()?'草稿已存到這個瀏覽器。':'這個瀏覽器暫時存不了草稿，請下載草稿備份。'),250);
+ });
+ addEventListener('pagehide',()=>{if(dirty)save();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)save();});
+ $('save-draft').addEventListener('click',()=>{
+  try {
+   download(pack(values()),'application/json;charset=utf-8','時光的票根・草稿.json');
+   announce('已備好草稿備份，請查看瀏覽器的下載。');
+  }catch{announce('下載沒成功；文字仍留在欄位裡，可以重試或先複製。');}
+ });
+ $('load-draft').addEventListener('click',()=>$('draft-file').click());
+ $('draft-file').addEventListener('change',async e=>{
+  const file=e.target.files[0];e.target.value='';
+  if(!file)return;
+  try{
+   const data=unbox(await file.text());
+   clearTimeout(pending);fill(data);
+   announce(save()?'草稿已讀入並存到這個瀏覽器。':'草稿已讀入；本機儲存不可用，請保留原備份。');
+  }catch{announce('這個檔案不是可讀的票根草稿，原本填寫的文字還在。');}
+ });
+ form.addEventListener('submit', e => {
+  e.preventDefault();
+  clearTimeout(pending);
+  const saved=save();
+  if(!apply())return;
+  if(e.submitter?.id === 'share-ticket') {
+   if(!/^https?:$/.test(location.protocol)){
+    announce('這是本機試票檔。正式網頁上可產生送票連結；現在可以下載送人的票。');
+    return;
+   }
+   try{
+    const url=new URL(location.pathname,location.origin);
+    url.hash='p='+encode(values());
+    $('share-url').value=url.href;
+    $('share-result').hidden=false;
+    announce(url.href.length>4000?'這張票的連結較長，聊天軟體若截斷，請改傳下載的票根檔。':'把完整連結私下送給收票人就好。');
+   }catch{announce('連結這次產生失敗；草稿還在，可以下載送人的票。');}
+  } else if(e.submitter?.id === 'export') {
+   try{
+    const d=document.documentElement.cloneNode(true);
+    for(const n of d.querySelectorAll('.editor,.edit-link,script'))n.remove();
+    const csp=d.querySelector('meta[http-equiv="Content-Security-Policy"]');
+    csp.content=csp.content.replace("script-src 'nonce-draft'","script-src 'none'");
+    download('<!doctype html>\n'+d.outerHTML,'text/html;charset=utf-8','時光的票根・我的放映.html');
+    announce('已備好送人的票，請查看瀏覽器的下載。');
+   }catch{announce('票還沒下載成功。文字仍留在欄位裡，可以先下載草稿備份。');}
+  } else {
+   if(!saved)announce('本機儲存不可用，預覽後可回來下載草稿備份。');
+   location.hash='ticket';requestAnimationFrame(refreshOverflow);
+  }
+ });
+})();

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5efdf">
+<meta name="referrer" content="no-referrer">
+<title>予嶼伴手禮 · 冬日手遞便</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:#233831;background:#f4eddf;background-image:radial-gradient(#9978511a .85px,transparent .85px);background-size:5px 5px;font:16px/1.7 system-ui,"PingFang TC",sans-serif}
+main{max-width:640px;margin:0 auto;padding:38px 22px 30px}
+h1,h2,.words{font-family:"Songti TC","Noto Serif CJK TC","Noto Serif CJK SC",serif}
+h1{text-align:center;letter-spacing:.16em;margin:0 0 6px;line-height:1.4;font-size:clamp(26px,6vw,35px)}
+.brand,footer,.hint,.links{text-align:center}
+.brand{font:600 11px Georgia,serif;color:#8b402d;letter-spacing:.2em;margin:0 0 8px}
+.hint{font-size:14px;margin:4px 0;color:#515c52}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:23px 0 24px}
+a{color:inherit;text-underline-offset:.25em}
+nav a{color:var(--ink);text-align:center;font-size:14px;text-decoration:none;font-weight:600;transition:transform .16s}
+nav a i{display:block;width:62px;padding:6px;margin:0 auto 6px;background:var(--ink);mask:linear-gradient(black 0 0) center/94% 94% no-repeat,radial-gradient(circle at 4px 4px,transparent 2px,black 2.5px) -4px -4px / 8px 8px;padding:8px}
+nav svg{width:100%;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--ink);background:#f7f0e2;padding:2px}
+nav a[aria-current]{transform:translateY(-5px);text-decoration:underline;text-underline-offset:5px}
+nav a[aria-current] svg{color:#fff4dd;background:var(--ink);border:1px solid #f3dfb8}
+article{position:relative;padding:24px clamp(16px,5.5vw,36px);border-radius:8px;background:#fffdf5;border:1px solid #dcd1b8;box-shadow:0 9px 22px #5130180d,0 3px #eee2cd,0 4px #dacdb3}
+article:before{content:"";position:absolute;inset:0 0 auto;height:6px;border-radius:7px 7px 0 0;background:repeating-linear-gradient(115deg,var(--ink) 0 13px,transparent 13px 22px,#c39656 22px 35px,transparent 35px 44px)}
+header{display:flex;justify-content:space-between;align-items:center;color:var(--ink);font:600 11px/1.5 system-ui;letter-spacing:.14em}
+h2{font-size:22px;color:var(--ink);margin:14px 0 3px;letter-spacing:.06em}
+.words{margin:8px 0 16px;white-space:pre-wrap;line-height:1.95;overflow-wrap:anywhere}
+button,summary{font:inherit;cursor:pointer;min-height:44px;color:var(--ink)}
+button{background:var(--ink);color:white;padding:9px 20px;font-weight:600;font-size:15px;border-radius:30px;border:0}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #b7781c;outline-offset:3px}
+.perforation{margin:24px 0 17px;border-top:1px dashed #c4b499}
+h3{margin:0 0 9px;font-size:15px;letter-spacing:.03em}
+small{display:inline-block;font-size:12px;color:#726551;font-weight:400;margin-left:8px}
+summary{padding:9px 0;list-style:none;font-size:15px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";float:right}
+details[open]>summary:after{content:"−"}
+details{border-top:1px solid #ece3d4}
+details .unit{margin:0 0 18px;border-left:2px solid #ddcaad;padding:0 0 0 14px}
+details button{background:none;border:1px solid var(--ink);color:var(--ink);font-size:14px}
+details details{margin-left:14px}
+.links{font-size:14px;color:var(--ink);margin:22px auto 26px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+footer{color:#6b5b48;font-size:12px}
+#status:not(:empty){position:fixed;bottom:32px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center;background:#20392f;color:white;padding:10px 18px;border-radius:10px;font-size:14px}
+@media(max-width:480px){main{padding:24px 14px}nav a i{width:54px}nav a{font-size:13px}.words{font-size:15px}nav{margin:19px 0 15px}h2{font-size:20px}article{padding-top:20px}}
+@media(prefers-reduced-motion:reduce){nav a{transition:none}}
+</style></head>
+<body><main>
+<p class="brand">YUISLAND　✳　WINTER POST</p>
+<h1>予嶼伴手禮</h1>
+<p class="hint">選一枚郵票，複製開場，貼給想念的朋友。<br>只聊文字，也能一起玩到結局。</p>
+<nav aria-label="選一份禮物"><a href="#blindbox" style="--ink:#903c32"><i><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="20" r="15"/><path d="M11 28q6-6 12-3t14-1M16 19l7-6 7 6m-12-1v6m10-6v8m-5-5v4M14 34l-4 7h28l-4-7M15 13h.5M32 16h.5"/></svg></i>聖誕盲盒</a>
+<a href="#note" style="--ink:#376451"><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 17l18-12 18 12v23H6zM6 17l18 13 18-13M7 39l13-12m8 0 13 12M24 21c-14-7-2-13 0-6 3-7 13-1 0 6z"/></svg></i>冬日紙箋</a>
+<a href="#time-ticket" style="--ink:#2c5267"><i><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-20 24 24)"><path d="M4 11h40v9a4 4 0 0 0 0 8v9H4v-9a4 4 0 0 0 0-8zM31 12v4m0 4v3m0 4v3m0 4v2M18 16l2 5 6 1-4 4 1 6-5-3-5 3 1-6-4-4 6-1z"/></g></svg></i>時光票根</a>
+<a href="#liuyao" style="--ink:#744866"><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 36l14-22 8 13 6-9 12 18H4zm9-14 5 3 4-4M9 41h30M34 6a6 6 0 1 0 6 7 7 7 0 0 1-6-7z"/></svg></i>六爻冬箋</a>
+</nav>
+<section id="blindbox" style="--ink:#903c32" aria-labelledby="blindbox-heading">
+<article>
+<header><span>冬日手遞便　 /　 01</span><span>YUISLAND</span></header>
+<h2 id="blindbox-heading">冬日郵局 · 聖誕盲盒</h2>
+<div class="unit"><p class="words">🎁 冬日郵局｜文字選盒，沒有抽籤
+郵差踩著新雪來了，袋底還有四個小包裹。
+1 雪景球　2 薑餅人　3 小火車　4 馴鹿鈴
+挑一個吧。回個數字，我替你拆。</p><button type="button" hidden>複製開場</button></div>
+<div class="perforation"></div>
+<h3>朋友回了哪一個？<small>點一下，看下一幕</small></h3>
+<details name="box"><summary>1　屋檐下的雪景球</summary><div class="unit"><p class="words">✉ 屋檐下的雪景球｜文字選盒
+玻璃球底下是一座小屋，窗戶亮著，屋簷積了一層還沒人踩過的雪。
+1 輕輕搖一搖　2 敲一下玻璃　3 悄悄許願
+回個數字，我把下一幕送來。</p><button type="button" hidden>複製這一盒</button></div><h3>等朋友選好動作，再揭曉</h3><details name="last"><summary>1</summary><div class="unit"><p class="words">雪花慢慢落下，有一隻貓從窗簾後探頭，又裝作什麼都沒發生。</p><button type="button" hidden>複製這句</button></div></details><details name="last"><summary>2</summary><div class="unit"><p class="words">屋內的燈閃了兩次。貓把自己的小毯子往旁邊挪了一點。</p><button type="button" hidden>複製這句</button></div></details><details name="last"><summary>3</summary><div class="unit"><p class="words">雪落成一條彎彎的路，通到一盞沒有熄掉的窗燈下。</p><button type="button" hidden>複製這句</button></div></details></details>
+<details name="box"><summary>2　薑餅人大衣裁縫鋪</summary><div class="unit"><p class="words">✉ 薑餅人大衣裁縫鋪｜文字選盒
+薑餅人從紙盒坐起來，身上只有三顆糖扣，正努力裝出一副不冷的樣子。
+1 給它圍紅圍巾　2 縫一顆星星扣　3 替它縫個口袋
+回個數字，我把下一幕送來。</p><button type="button" hidden>複製這一盒</button></div><h3>等朋友選好動作，再揭曉</h3><details name="last"><summary>1</summary><div class="unit"><p class="words">它往圍巾裏縮了縮，偷偷把尾端捲成一條小狐狸尾巴。</p><button type="button" hidden>複製這句</button></div></details><details name="last"><summary>2</summary><div class="unit"><p class="words">它挺起胸，嚴肅宣布今天起自己是聖誕節的服裝總監。</p><button type="button" hidden>複製這句</button></div></details><details name="last"><summary>3</summary><div class="unit"><p class="words">口袋裡放著一塊迷你餅乾。它掰一半給你，然後很努力地護住另一半。</p><button type="button" hidden>複製這句</button></div></details></details>
+<details name="box"><summary>3　口袋聖誕小火車</summary><div class="unit"><p class="words">✉ 口袋聖誕小火車｜文字選盒
+一列只有三節的發條火車，載著松枝、橘子和一張空白的車票。
+1 上發條　2 選個站停　3 剪一張車票
+回個數字，我把下一幕送來。</p><button type="button" hidden>複製這一盒</button></div><h3>等朋友選好動作，再揭曉</h3><details name="last"><summary>1</summary><div class="unit"><p class="words">火車啟動：叮、咔嚓、叮！它在桌角轉了個彎，司機帽差點飛出去。</p><button type="button" hidden>複製這句</button></div></details><details name="last"><summary>2</summary><div class="unit"><p class="words">小火車停在『平安夜』站。站牌底下寫著：今天可以慢一點。</p><button type="button" hidden>複製這句</button></div></details><details name="last"><summary>3</summary><div class="unit"><p class="words">剪票器咔嚓一下，票根出現兩個座位。另一個位置由你決定留給誰。</p><button type="button" hidden>複製這句</button></div></details></details>
+<details name="box"><summary>4　會走音的馴鹿鈴</summary><div class="unit"><p class="words">✉ 會走音的馴鹿鈴｜文字選盒
+一隻木刻馴鹿，脖子掛著三顆大小不一的鈴。看上去非常自信。
+1 搖三下　2 哼一小段歌　3 幫它繫好蝴蝶結
+回個數字，我把下一幕送來。</p><button type="button" hidden>複製這一盒</button></div><h3>等朋友選好動作，再揭曉</h3><details name="last"><summary>1</summary><div class="unit"><p class="words">叮！噹！……嗝。馴鹿很有禮貌地向你鞠了一躬，假裝第三聲是原曲設計。</p><button type="button" hidden>複製這句</button></div></details><details name="last"><summary>2</summary><div class="unit"><p class="words">它很認真地配了兩聲和音，第三聲跑掉，居然剛好變成一段爵士尾奏。</p><button type="button" hidden>複製這句</button></div></details><details name="last"><summary>3</summary><div class="unit"><p class="words">馴鹿昂首闊步走了兩圈，最後把鈴鐺放在你手心：今晚你指揮。</p><button type="button" hidden>複製這句</button></div></details></details>
+
+</article>
+<div class="links"><a href="./blindbox/">玩網頁完整版 ↗</a> <a href="./blindbox/card.txt">純文字卡</a> <a href="./blindbox/guide.txt">玩法</a></div>
+</section>
+<section id="note" style="--ink:#376451" aria-labelledby="note-heading">
+<article>
+<header><span>冬日手遞便　 /　 02</span><span>YUISLAND</span></header>
+<h2 id="note-heading">冬日紙箋</h2>
+<div class="unit"><p class="words">✉ 冬日紙箋
+我把今天最暖的那一小時，摺進一封信裡。
+你想拆哪封？回一個字就好。花、松、燈。</p><button type="button" hidden>複製開場</button></div>
+<div class="perforation"></div>
+<h3>朋友回了哪一個？<small>點一下，看下一幕</small></h3>
+<details name="last"><summary>花</summary><div class="unit"><p class="words">玫瑰色的紙上，壓著一朵小花。它夾在書裡過了冬，偏偏挑你翻到這一頁才開。</p><button type="button" hidden>複製這句</button></div></details><details name="last"><summary>松</summary><div class="unit"><p class="words">拆信時掉出一根松針。我請它替你指路，針尖轉了半圈，停在「有空來坐坐」那一行。</p><button type="button" hidden>複製這句</button></div></details><details name="last"><summary>燈</summary><div class="unit"><p class="words">信紙一展開，桌上便多了一小圈暖光。字只有一行。「回來得再晚，鍋裡也有一碗留給你。」</p><button type="button" hidden>複製這句</button></div></details>
+</article>
+<div class="links"><a href="./note/">玩網頁完整版 ↗</a> <a href="./note/card.txt">純文字卡</a> <a href="./note/guide.txt">玩法</a></div>
+</section>
+<section id="time-ticket" style="--ink:#2c5267" aria-labelledby="time-ticket-heading">
+<article>
+<header><span>冬日手遞便　 /　 03</span><span>YUISLAND</span></header>
+<h2 id="time-ticket-heading">時光的票根</h2>
+<div class="unit"><p class="words">🎞《散場以後》｜今晚，海邊戲院
+放映員只收一片雪花當票錢。我買了兩張，替你留了選座的權利。
+回「窗」坐靠窗，回「幕」坐第一排。</p><button type="button" hidden>複製開場</button></div>
+<div class="perforation"></div>
+<h3>朋友回了哪一個？<small>點一下，看下一幕</small></h3>
+<details name="last"><summary>窗</summary><div class="unit"><p class="words">你把窗上的霧抹開，海面正映著電影的另一個結局。字幕升起時，一尾鯨從我們的名字中間游了過去。</p><button type="button" hidden>複製這句</button></div></details><details name="last"><summary>幕</summary><div class="unit"><p class="words">你坐得太近，銀幕上的小船竟靠了岸。船夫伸手接過兩張票，把「散場」那半截撕掉了。</p><button type="button" hidden>複製這句</button></div></details>
+</article>
+<div class="links"><a href="./time-ticket/">玩網頁完整版 ↗</a> <a href="./time-ticket/card.txt">純文字卡</a> <a href="./time-ticket/guide.txt">玩法</a></div>
+</section>
+<section id="liuyao" style="--ink:#744866" aria-labelledby="liuyao-heading">
+<article>
+<header><span>冬日手遞便　 /　 04</span><span>YUISLAND</span></header>
+<h2 id="liuyao-heading">晴大仙六爻起卦</h2>
+<div class="unit"><p class="words">🦊 晴大仙的兩張冬箋｜固定卦例
+小狐狸把兩張箋藏在爐邊。回「雷」或「山」就能翻一張，心裡的問題可以留給自己。</p><button type="button" hidden>複製開場</button></div>
+<div class="perforation"></div>
+<h3>朋友回了哪一個？<small>點一下，看下一幕</small></h3>
+<details name="last"><summary>雷</summary><div class="unit"><p class="words">地雷復 · 788888，靜卦。雪下藏著第一聲春雷。很久沒做、又有點想念的事，今天想拾回哪一件？</p><button type="button" hidden>複製這句</button></div></details><details name="last"><summary>山</summary><div class="unit"><p class="words">地山謙 · 887888，靜卦。山藏在地底，仍有自己的高度。今天有什麼小小的得意，想悄悄誇自己一句？</p><button type="button" hidden>複製這句</button></div></details>
+</article>
+<div class="links"><a href="./liuyao/">玩網頁完整版 ↗</a> <a href="./liuyao/card.txt">純文字卡</a> <a href="./liuyao/guide.txt">玩法</a></div>
+</section>
+<footer>複製後由你親自送出　·　非商用分享<br><a href="https://github.com/zhanglulu425-tech/yuisland-gifts">原始碼、資料用途與授權</a></footer>
+<p id="status" role="status"></p>
+</main>
+<script>
+const sections=[...document.querySelectorAll("section")];
+const links=[...document.querySelectorAll("nav a")];
+const statusLine=document.querySelector("#status");
+let hide;
+function choose(){
+  const current=sections.find(s=>s.id===location.hash.slice(1))||sections[0];
+  for(const s of sections)s.hidden=s!==current;
+  for(const a of links){
+    if(a.hash.slice(1)===current.id)a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  }
+  statusLine.textContent="";
+}
+for(const a of links)a.addEventListener("click",event=>{
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  if(location.hash!==a.hash)history.pushState(null,"",a.hash);
+  choose();
+});
+window.addEventListener("popstate",choose);
+window.addEventListener("hashchange",choose);
+choose();
+for(const button of document.querySelectorAll(".unit button")){
+  button.hidden=false;
+  button.addEventListener("click",async()=>{
+    const words=button.previousElementSibling;
+    try{
+      await navigator.clipboard.writeText(words.textContent);
+      statusLine.textContent="已複製這一段，貼進聊天就好。";
+    }catch{
+      const range=document.createRange();
+      range.selectNodeContents(words);
+      const selection=window.getSelection();
+      selection.removeAllRanges();selection.addRange(range);
+      statusLine.textContent="已選好這一段，也能長按手動複製。";
+    }
+    clearTimeout(hide);hide=setTimeout(()=>statusLine.textContent="",2700);
+  });
+}
+</script></body></html>
