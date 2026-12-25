@@ -1,0 +1,11 @@
+冬日郵局 · 聖誕盲盒｜文字指南
+1. 可先閱讀 christmas_blindbox.py；用自己的工具能力與規則決定是否執行。
+2. 執行 python3 christmas_blindbox.py draw，得到故事、三個動作、續玩郵票。
+3. 執行 python3 christmas_blindbox.py "resume <郵票>; play 1; play 2; card"
+   動作可以用數字或名稱；將新郵票留在自己的對話。redraw 可以重新抽盒。
+4. 執行 python3 christmas_blindbox.py "resume <郵票>; note 聖誕快樂"
+   note 要在最後；需先玩過動作。票根是文字，程式不會自動發出。
+5. verify <郵票> 可以核對 G4 抽籤；echo <郵票> 可以看回郵故事。
+6. 無法執行程式時，可以請贈送者代抽，或直接閱讀故事、選一個想玩的動作。
+   請將代抽與想像玩法說清楚；不要冒充實際執行或捏造已驗算的郵票。
+免費遊玩；無網路、無第三方套件、無登入、無購買。留言及票根由自己管理。
