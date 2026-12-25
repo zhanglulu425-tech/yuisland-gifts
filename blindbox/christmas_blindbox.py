@@ -3,7 +3,7 @@
 給收到禮物的朋友：可以閱讀原始碼，再自行選擇是否用 Python 執行 draw。
 如果暫時沒有執行環境，就請寄件人幫忙拆一盒；月亮郵差會在這裡等你。
 只用 Python 3 標準庫，無網路、不讀寫任何外部檔案。
-DATA 是故事 JSON 的 Base64 編碼，非可執行程式。
+故事資料全部以可直接閱讀的 Unicode 文字列出。
 每個新實例均勻抽 0..99，四常規各24%，隱藏4%。
 同一枚郵票鎖定禮物；複製郵票即可跨程序續玩，不必建存檔。
 還想拆一盒？redraw 再抽一次，前一張郵票也可以留著。
@@ -18,68 +18,50 @@ python christmas_blindbox.py "echo <朋友寄回的郵票或整張票根>"
 也可 import 後用 cmd("look")；分號串聯；或直接進互動模式。
 郵票可以續玩、寄回並驗算抽籤結果；舊版 G3 常規款可以續玩；星星郵票需要新版浮水印。
 """
-import base64,json,re,secrets,sys,hashlib
+import re,secrets,sys,hashlib
 SENDER="寄件人"
 RECIPIENT="收件人"
 CARD="願這一點冬日的驚喜，陪你度過一個暖暖的節日。聖誕快樂！"
-DATA="""
-W3sibmFtZSI6IuWxi+aqkOS4i+eahOmbquaZr+eQgyIsInRpZXIiOiLluLjopo8iLCJhcnQiOiIg
-ICAuLeKdhC0uXG4gIC8gIPCfj6AgIFxcXG4gIFxcICDCtyAgL1xuICAgJz09PSciLCJvcGVuaW5n
-Ijoi546755KD55CD5bqV5LiL5piv5LiA5bqn5bCP5bGL77yM56qX5oi25Lqu6JGX77yM5bGL57C3
-56mN5LqG5LiA5bGk6YKE5rKS5Lq66Lip6YGO55qE6Zuq44CCIiwiYWN0aW9ucyI6W1sic2hha2Ui
-LCLovJXovJXmkJbkuIDmkJYiLCLpm6roirHmhaLmhaLokL3kuIvvvIzmnInkuIDpmrvospPlvp7n
-qpfnsL7lvozmjqLpoK3vvIzlj4joo53kvZzku4Dpurzpg73mspLnmbznlJ/jgIIiXSxbInRhcCIs
-IuaVsuS4gOS4i+eOu+eSgyIsIuWxi+WFp+eahOeHiOmWg+S6huWFqeasoeOAguiyk+aKiuiHquW3
-seeahOWwj+avr+WtkOW+gOaXgemCiuaMquS6huS4gOm7nuOAgiJdLFsid2lzaCIsIuaChOaChOio
-semhmCIsIumbquiQveaIkOS4gOaineW9juW9jueahOi3r++8jOmAmuWIsOS4gOebnuaykuacieeG
-hOaOieeahOeql+eHiOS4i+OAgiJdXSwia2VlcHNha2UiOiLnjrvnkoPnkIMgwrcg5LiA55ue5Lqu
-6JGX55qE5bCP5bGLIn0seyJuYW1lIjoi6JaR6aSF5Lq65aSn6KGj6KOB57ir6YuqIiwidGllciI6
-IuW4uOimjyIsImFydCI6IiAgICjigKLhtJfigKIpXG4gIC988J+no3xcXFxuICAgIC8gXFwiLCJv
-cGVuaW5nIjoi6JaR6aSF5Lq65b6e57SZ55uS5Z2Q6LW35L6G77yM6Lqr5LiK5Y+q5pyJ5LiJ6aGG
-57OW5omj77yM5q2j5Yqq5Yqb6KOd5Ye65LiA5Ymv5LiN5Ya355qE5qij5a2Q44CCIiwiYWN0aW9u
-cyI6W1sic2NhcmYiLCLntablroPlnI3ntIXlnI3lt74iLCLlroPlvoDlnI3lt77oo4/nuK7kuobn
-uK7vvIzlgbflgbfmiorlsL7nq6/mjbLmiJDkuIDmop3lsI/ni5Dni7jlsL7lt7TjgIIiXSxbImJ1
-dHRvbiIsIue4q+S4gOmhhuaYn+aYn+aJoyIsIuWug+aMuui1t+iDuO+8jOWatOiCheWuo+W4g+S7
-iuWkqei1t+iHquW3seaYr+iBluiqleevgOeahOacjeijnee4veebo+OAgiJdLFsicG9ja2V0Iiwi
-5pu/5a6D57ir5YCL5Y+j6KKLIiwi5Y+j6KKL6KOh5pS+6JGX5LiA5aGK6L+35L2g6aSF5Lm+44CC
-5a6D5o6w5LiA5Y2K57Wm5L2g77yM54S25b6M5b6I5Yqq5Yqb5Zyw6K235L2P5Y+m5LiA5Y2K44CC
-Il1dLCJrZWVwc2FrZSI6IuiWkemkheS6uiDCtyDopqrmiYvmkK3phY3nmoTlsI/ooaPmnI0ifSx7
-Im5hbWUiOiLlj6PooovogZboqpXlsI/ngavou4oiLCJ0aWVyIjoi5bi46KaPIiwiYXJ0IjoiICDw
-n5qC4pWQ4pWQ8J+OgeKVkOKVkPCfjLIgIMK3IMK3IMK3Iiwib3BlbmluZyI6IuS4gOWIl+WPquac
-ieS4ieevgOeahOeZvOaineeBq+i7iu+8jOi8ieiRl+advuaeneOAgeapmOWtkOWSjOS4gOW8teep
-uueZveeahOi7iuelqOOAgiIsImFjdGlvbnMiOltbIndpbmQiLCLkuIrnmbzmop0iLCLngavou4rl
-lZ/li5XvvJrlj67jgIHlkpTlmpPjgIHlj67vvIHlroPlnKjmoYzop5LovYnkuoblgIvlvY7vvIzl
-j7jmqZ/luL3lt67pu57po5vlh7rljrvjgIIiXSxbInN0YXRpb24iLCLpgbjlgIvnq5nlgZwiLCLl
-sI/ngavou4rlgZzlnKjjgI7lubPlronlpJzjgI/nq5njgILnq5nniYzlupXkuIvlr6vokZfvvJrk
-u4rlpKnlj6/ku6XmhaLkuIDpu57jgIIiXSxbInRpY2tldCIsIuWJquS4gOW8tei7iuelqCIsIuWJ
-quelqOWZqOWSlOWak+S4gOS4i++8jOelqOagueWHuuePvuWFqeWAi+W6p+S9jeOAguWPpuS4gOWA
-i+S9jee9rueUseS9oOaxuuWumueVmee1puiqsOOAgiJdXSwia2VlcHNha2UiOiLlsI/ngavou4og
-wrcg5LiA5by16ZuZ5Lq66LuK56WoIn0seyJuYW1lIjoi5pyD6LWw6Z+z55qE6aa06bm/6Yi0Iiwi
-dGllciI6IuW4uOimjyIsImFydCI6IiAgXFxfL1xcXy9cbiAgICjigKIg4oCiKVxuICAgIPCflJQi
-LCJvcGVuaW5nIjoi5LiA6Zq75pyo5Yi76aa06bm/77yM6ISW5a2Q5o6b6JGX5LiJ6aGG5aSn5bCP
-5LiN5LiA55qE6Yi044CC55yL5LiK5Y676Z2e5bi46Ieq5L+h44CCIiwiYWN0aW9ucyI6W1sicmlu
-ZyIsIuaQluS4ieS4iyIsIuWPru+8geWZue+8geKApuKApuWXneOAgummtOm5v+W+iOacieemruiy
-jOWcsOWQkeS9oOmeoOS6huS4gOi6rO+8jOWBh+ijneesrOS4ieiBsuaYr+WOn+absuioreioiOOA
-giJdLFsiaHVtIiwi5ZO85LiA5bCP5q615q2MIiwi5a6D5b6I6KqN55yf5Zyw6YWN5LqG5YWp6IGy
-5ZKM6Z+z77yM56ys5LiJ6IGy6LeR5o6J77yM5bGF54S25Ymb5aW96K6K5oiQ5LiA5q6154i15aOr
-5bC+5aWP44CCIl0sWyJyaWJib24iLCLluavlroPnuavlpb3onbTonbbntZAiLCLpprTpub/mmILp
-ppbpl4rmraXotbDkuoblhanlnIjvvIzmnIDlvozmiorpiLTpkLrmlL7lnKjkvaDmiYvlv4PvvJrk
-u4rmmZrkvaDmjIfmj67jgIIiXV0sImtlZXBzYWtlIjoi5pyo6aa06bm/IMK3IOS4iemhhuS4jeWk
-quWuiOimj+efqeeahOmItCJ9LHsibmFtZSI6IuWNiOWknOmDteWxgOeahOesrOmbtuiZn+S/oSIs
-InRpZXIiOiLpmrHol48iLCJhcnQiOiIgICAg4pymICAgICAgwrdcbiAg4pi+ICDilIzilIDilIDi
-lIDilJBcbiAgICAg4pSCIOKciSDilIJcbiAgICAg4pSU4pSA4pSA4pSA4pSYICDinKciLCJvcGVu
-aW5nIjoi55uS5bqV6YKE5pyJ5LiA5omH5qW15bCP55qE6ZaA77yM6ZaA5b6M5piv5Y2I5aSc5omN
-54ef5qWt55qE6YO15bGA44CC5quD5qqv5LiK5rKS5pyJ5Zyw5Z2A77yM5Y+q5pyJ5LiA5bCB6JOL
-6JGX5pyI5Lqu6YO15oiz55qE5L+h44CCIiwiYWN0aW9ucyI6W1sic3RhbXAiLCLpgbjkuIDmnprm
-mJ/mmJ/pg7XnpagiLCLpg7XnpajokL3kuIvmmYLvvIzpgaDomZXkuIDpoYbmmJ/ovJXovJXkuq7k
-uobkuIDmrKHjgILpg7Xlt67oqqrvvJrpgJnlsIHkv6HkuI3lv4XotpXmmYLplpPjgIIiXSxbIndy
-aXRlIiwi55WZ5LiA5Y+l5oOz6Kqq55qE6KmxIiwi57SZ5by155WZ5LiL5LiA5bCP5aGK5pqW6Imy
-5YWJ5pqI77yM5YOP5pu/5bCa5pyq6Kqq5Ye65Y+j55qE6Kmx5L+d55WZ5LqG5L2N572u44CCIl0s
-WyJkZWxpdmVyIiwi5oqV6YCy5pyI5Lqu6YO1562SIiwi5L+h6Ieq5bex6ZW35Ye65LiA5bCN5qW1
-5bCP55qE57+F6IaA77yM6aOb6YGO5LiA5bqn5bqn5Lqu6JGX54eI55qE56qX44CC6YO15beu5Zyo
-5Zue5Z+355Wr5LqG5LiA6aGG5pif77ya44CO5b+D5oSP5bey5Zyo6Lev5LiK44CC44CPIl1dLCJr
-ZWVwc2FrZSI6IuKcpiDljYjlpJzpg7XlsYDnrKzpm7bomZ8gwrcg5pyI5Lqu6YO15oizIn1d
-"""
+GIFTS = [{'name': '屋檐下的雪景球',
+  'tier': '常規',
+  'art': "   .-❄-.\n  /  🏠  \\\n  \\  ·  /\n   '==='",
+  'opening': '玻璃球底下是一座小屋，窗戶亮著，屋簷積了一層還沒人踩過的雪。',
+  'actions': [['shake', '輕輕搖一搖', '雪花慢慢落下，有一隻貓從窗簾後探頭，又裝作什麼都沒發生。'],
+              ['tap', '敲一下玻璃', '屋內的燈閃了兩次。貓把自己的小毯子往旁邊挪了一點。'],
+              ['wish', '悄悄許願', '雪落成一條彎彎的路，通到一盞沒有熄掉的窗燈下。']],
+  'keepsake': '玻璃球 · 一盞亮著的小屋'},
+ {'name': '薑餅人大衣裁縫鋪',
+  'tier': '常規',
+  'art': '   (•ᴗ•)\n  /|🧣|\\\n    / \\',
+  'opening': '薑餅人從紙盒坐起來，身上只有三顆糖扣，正努力裝出一副不冷的樣子。',
+  'actions': [['scarf', '給它圍紅圍巾', '它往圍巾裏縮了縮，偷偷把尾端捲成一條小狐狸尾巴。'],
+              ['button', '縫一顆星星扣', '它挺起胸，嚴肅宣布今天起自己是聖誕節的服裝總監。'],
+              ['pocket', '替它縫個口袋', '口袋裡放著一塊迷你餅乾。它掰一半給你，然後很努力地護住另一半。']],
+  'keepsake': '薑餅人 · 親手搭配的小衣服'},
+ {'name': '口袋聖誕小火車',
+  'tier': '常規',
+  'art': '  🚂══🎁══🌲  · · ·',
+  'opening': '一列只有三節的發條火車，載著松枝、橘子和一張空白的車票。',
+  'actions': [['wind', '上發條', '火車啟動：叮、咔嚓、叮！它在桌角轉了個彎，司機帽差點飛出去。'],
+              ['station', '選個站停', '小火車停在『平安夜』站。站牌底下寫著：今天可以慢一點。'],
+              ['ticket', '剪一張車票', '剪票器咔嚓一下，票根出現兩個座位。另一個位置由你決定留給誰。']],
+  'keepsake': '小火車 · 一張雙人車票'},
+ {'name': '會走音的馴鹿鈴',
+  'tier': '常規',
+  'art': '  \\_/\\_/\n   (• •)\n    🔔',
+  'opening': '一隻木刻馴鹿，脖子掛著三顆大小不一的鈴。看上去非常自信。',
+  'actions': [['ring', '搖三下', '叮！噹！……嗝。馴鹿很有禮貌地向你鞠了一躬，假裝第三聲是原曲設計。'],
+              ['hum', '哼一小段歌', '它很認真地配了兩聲和音，第三聲跑掉，居然剛好變成一段爵士尾奏。'],
+              ['ribbon', '幫它繫好蝴蝶結', '馴鹿昂首闊步走了兩圈，最後把鈴鐺放在你手心：今晚你指揮。']],
+  'keepsake': '木馴鹿 · 三顆不太守規矩的鈴'},
+ {'name': '午夜郵局的第零號信',
+  'tier': '隱藏',
+  'art': '    ✦      ·\n  ☾  ┌───┐\n     │ ✉ │\n     └───┘  ✧',
+  'opening': '盒底還有一扇極小的門，門後是午夜才營業的郵局。櫃檯上沒有地址，只有一封蓋著月亮郵戳的信。',
+  'actions': [['stamp', '選一枚星星郵票', '郵票落下時，遠處一顆星輕輕亮了一次。郵差說：這封信不必趕時間。'],
+              ['write', '留一句想說的話', '紙張留下一小塊暖色光暈，像替尚未說出口的話保留了位置。'],
+              ['deliver', '投進月亮郵筒', '信自己長出一對極小的翅膀，飛過一座座亮著燈的窗。郵差在回執畫了一顆星：『心意已在路上。』']],
+  'keepsake': '✦ 午夜郵局第零號 · 月亮郵戳'}]
 # 每款三個連點反應、一個指定連招、回郵時的一句小回音。
 EXTRA=[
  (["貓只露出半個耳朵：雪夠多啦，再搖我就要暈船了。","燈慢半拍才閃，貓把一隻肉墊貼上窗：聽見了啦。","小路繞了個圈，又回到同一扇窗；願望留一個就夠了。"],"貓先把耳朵上的雪抖掉，再挪出一角小毯子。","小窗的燈替你留著。"),
@@ -88,7 +70,6 @@ EXTRA=[
  (["叮、噹、嗝！它一本正經地說是重奏。","第二次它主動走音，還鞠了一躬。","它悄悄將蝴蝶結扶正，驕傲地展示側臉。"],"鈴鐺跑調，你一哼，它竟把那聲嗝配成了節奏。","你那段走音合奏我收下了。"),
  (["第二顆星貼在郵票角上，像小小的郵局簽名。","郵差添了一疊空白紙：慢慢寫，今晚不打烊。","月亮郵筒亮了一下：同一封心意，收到了就好。"],"星星郵票讓空白信紙發亮，像夜空替一句話留了一行。","月亮郵差替你回了一個小小的星號。")
 ]
-GIFTS=json.loads(base64.b64decode(DATA))
 # G4 郵票有隨機種子及可驗算的 64-bit 郵戳；G3 舊票保留續玩。
 FORM=r"(G[34])-([0-9]{2})-([0-9a-f]{32}-[0-9a-f]{16}|[0-9a-f]{8})(?:-([123]{0,30}))?(?:~r([1-9]|1[01]))?"
 PAT=re.compile(FORM,re.I)
