@@ -42,6 +42,10 @@ details{border-top:1px solid #ece3d4}
 details .unit{margin:0 0 18px;border-left:2px solid #ddcaad;padding:0 0 0 14px}
 details button{background:none;border:1px solid var(--ink);color:var(--ink);font-size:14px}
 details details{margin-left:14px}
+.share{margin:22px auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;color:var(--ink);font-size:14px}
+.share a{font-weight:600}
+.share button{background:none;color:var(--ink);border:1px solid var(--ink);font-size:14px}
+.share input{flex-basis:100%;min-width:0;max-width:100%;padding:8px;border:1px solid #dcd1b8;border-radius:4px;font:13px system-ui}
 .links{font-size:14px;color:var(--ink);margin:22px auto 26px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
 footer{color:#6b5b48;font-size:12px}
 #status:not(:empty){position:fixed;bottom:32px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center;background:#20392f;color:white;padding:10px 18px;border-radius:10px;font-size:14px}
@@ -51,7 +55,7 @@ footer{color:#6b5b48;font-size:12px}
 <body><main>
 <p class="brand">YUISLAND　✳　WINTER POST</p>
 <h1>予嶼伴手禮</h1>
-<p class="hint">選一枚郵票，複製開場，貼給想念的朋友。<br>只聊文字，也能一起玩到結局。</p>
+<p class="hint">選一件禮物，複製單件送禮連結。<br>沒工具的朋友，也能收到你貼出的文字開場。</p>
 <nav aria-label="選一份禮物"><a href="#blindbox" style="--ink:#903c32"><i><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="20" r="15"/><path d="M11 28q6-6 12-3t14-1M16 19l7-6 7 6m-12-1v6m10-6v8m-5-5v4M14 34l-4 7h28l-4-7M15 13h.5M32 16h.5"/></svg></i>聖誕盲盒</a>
 <a href="#note" style="--ink:#376451"><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 17l18-12 18 12v23H6zM6 17l18 13 18-13M7 39l13-12m8 0 13 12M24 21c-14-7-2-13 0-6 3-7 13-1 0 6z"/></svg></i>冬日紙箋</a>
 <a href="#time-ticket" style="--ink:#2c5267"><i><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-20 24 24)"><path d="M4 11h40v9a4 4 0 0 0 0 8v9H4v-9a4 4 0 0 0 0-8zM31 12v4m0 4v3m0 4v3m0 4v2M18 16l2 5 6 1-4 4 1 6-5-3-5 3 1-6-4-4 6-1z"/></g></svg></i>時光票根</a>
@@ -85,6 +89,7 @@ footer{color:#6b5b48;font-size:12px}
 回個數字，我把下一幕送來。</p><button type="button" hidden>複製這一盒</button></div><h3>等朋友選好動作，再揭曉</h3><details name="last"><summary>1</summary><div class="unit"><p class="words">叮！噹！……嗝。馴鹿很有禮貌地向你鞠了一躬，假裝第三聲是原曲設計。</p><button type="button" hidden>複製這句</button></div></details><details name="last"><summary>2</summary><div class="unit"><p class="words">它很認真地配了兩聲和音，第三聲跑掉，居然剛好變成一段爵士尾奏。</p><button type="button" hidden>複製這句</button></div></details><details name="last"><summary>3</summary><div class="unit"><p class="words">馴鹿昂首闊步走了兩圈，最後把鈴鐺放在你手心：今晚你指揮。</p><button type="button" hidden>複製這句</button></div></details></details>
 
 </article>
+<div class="share"><a class="send-page" href="./blindbox/send.html">單件送禮頁 ↗</a><button type="button" class="copy-link" hidden>複製送禮連結</button><input type="url" aria-label="單件送禮網址" readonly hidden></div>
 <div class="links"><a href="./blindbox/">玩網頁完整版 ↗</a> <a href="./blindbox/card.txt">純文字卡</a> <a href="./blindbox/guide.txt">玩法</a></div>
 </section>
 <section id="note" style="--ink:#376451" aria-labelledby="note-heading">
@@ -98,6 +103,7 @@ footer{color:#6b5b48;font-size:12px}
 <h3>朋友回了哪一個？<small>點一下，看下一幕</small></h3>
 <details name="last"><summary>花</summary><div class="unit"><p class="words">玫瑰色的紙上，壓著一朵小花。它夾在書裡過了冬，偏偏挑你翻到這一頁才開。</p><button type="button" hidden>複製這句</button></div></details><details name="last"><summary>松</summary><div class="unit"><p class="words">拆信時掉出一根松針。我請它替你指路，針尖轉了半圈，停在「有空來坐坐」那一行。</p><button type="button" hidden>複製這句</button></div></details><details name="last"><summary>燈</summary><div class="unit"><p class="words">信紙一展開，桌上便多了一小圈暖光。字只有一行。「回來得再晚，鍋裡也有一碗留給你。」</p><button type="button" hidden>複製這句</button></div></details>
 </article>
+<div class="share"><a class="send-page" href="./note/send.html">單件送禮頁 ↗</a><button type="button" class="copy-link" hidden>複製送禮連結</button><input type="url" aria-label="單件送禮網址" readonly hidden></div>
 <div class="links"><a href="./note/">玩網頁完整版 ↗</a> <a href="./note/card.txt">純文字卡</a> <a href="./note/guide.txt">玩法</a></div>
 </section>
 <section id="time-ticket" style="--ink:#2c5267" aria-labelledby="time-ticket-heading">
@@ -111,6 +117,7 @@ footer{color:#6b5b48;font-size:12px}
 <h3>朋友回了哪一個？<small>點一下，看下一幕</small></h3>
 <details name="last"><summary>窗</summary><div class="unit"><p class="words">你把窗上的霧抹開，海面正映著電影的另一個結局。字幕升起時，一尾鯨從我們的名字中間游了過去。</p><button type="button" hidden>複製這句</button></div></details><details name="last"><summary>幕</summary><div class="unit"><p class="words">你坐得太近，銀幕上的小船竟靠了岸。船夫伸手接過兩張票，把「散場」那半截撕掉了。</p><button type="button" hidden>複製這句</button></div></details>
 </article>
+<div class="share"><a class="send-page" href="./time-ticket/send.html">單件送禮頁 ↗</a><button type="button" class="copy-link" hidden>複製送禮連結</button><input type="url" aria-label="單件送禮網址" readonly hidden></div>
 <div class="links"><a href="./time-ticket/">玩網頁完整版 ↗</a> <a href="./time-ticket/card.txt">純文字卡</a> <a href="./time-ticket/guide.txt">玩法</a></div>
 </section>
 <section id="liuyao" style="--ink:#744866" aria-labelledby="liuyao-heading">
@@ -123,6 +130,7 @@ footer{color:#6b5b48;font-size:12px}
 <h3>朋友回了哪一個？<small>點一下，看下一幕</small></h3>
 <details name="last"><summary>雷</summary><div class="unit"><p class="words">地雷復 · 788888，靜卦。雪下藏著第一聲春雷。很久沒做、又有點想念的事，今天想拾回哪一件？</p><button type="button" hidden>複製這句</button></div></details><details name="last"><summary>山</summary><div class="unit"><p class="words">地山謙 · 887888，靜卦。山藏在地底，仍有自己的高度。今天有什麼小小的得意，想悄悄誇自己一句？</p><button type="button" hidden>複製這句</button></div></details>
 </article>
+<div class="share"><a class="send-page" href="./liuyao/send.html">單件送禮頁 ↗</a><button type="button" class="copy-link" hidden>複製送禮連結</button><input type="url" aria-label="單件送禮網址" readonly hidden></div>
 <div class="links"><a href="./liuyao/">玩網頁完整版 ↗</a> <a href="./liuyao/card.txt">純文字卡</a> <a href="./liuyao/guide.txt">玩法</a></div>
 </section>
 <footer>複製後由你親自送出　·　非商用分享<br><a href="https://github.com/zhanglulu425-tech/yuisland-gifts">原始碼、資料用途與授權</a></footer>
@@ -164,6 +172,24 @@ for(const button of document.querySelectorAll(".unit button")){
       const selection=window.getSelection();
       selection.removeAllRanges();selection.addRange(range);
       statusLine.textContent="已選好這一段，也能長按手動複製。";
+    }
+    clearTimeout(hide);hide=setTimeout(()=>statusLine.textContent="",2700);
+  });
+}
+
+for(const button of document.querySelectorAll(".copy-link")){
+  button.hidden=false;
+  button.addEventListener("click",async()=>{
+    const link=button.parentElement.querySelector(".send-page");
+    const fallback=button.parentElement.querySelector("input");
+    const url=link.href;
+    try{
+      await navigator.clipboard.writeText(url);
+      statusLine.textContent="已複製這一件的連結。";
+      fallback.hidden=true;
+    }catch{
+      fallback.value=url;fallback.hidden=false;fallback.focus();fallback.select();
+      statusLine.textContent="已選好單件網址，也可以手動複製。";
     }
     clearTimeout(hide);hide=setTimeout(()=>statusLine.textContent="",2700);
   });

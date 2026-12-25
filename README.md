@@ -11,6 +11,12 @@
 
 自己逛也可以拆 [1](blindbox/1.txt) · [2](blindbox/2.txt) · [3](blindbox/3.txt) · [4](blindbox/4.txt)。想停在故事裡，就把那一幕留給自己。
 
+## 只送一件禮物
+
+首頁是送禮人的選禮櫃。將這些獨立頁面直接分享給朋友，打開只會看到收到的那件；也可以複製一張四行文字卡，完全不用開連結。
+
+- [聖誕盲盒](https://zhanglulu425-tech.github.io/yuisland-gifts/blindbox/send.html) · [冬日紙箋](https://zhanglulu425-tech.github.io/yuisland-gifts/note/send.html) · [時光的票根](https://zhanglulu425-tech.github.io/yuisland-gifts/time-ticket/send.html) · [六爻冬箋](https://zhanglulu425-tech.github.io/yuisland-gifts/liuyao/send.html)
+
 ## 送給只用文字的朋友
 
 只貼一張開場。對方回了，再送對應的那一句。整局在聊天裡就能玩，無需點連結、交資料或執行程式。

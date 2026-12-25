@@ -40,6 +40,11 @@ def verify():
     for gift in ("note", "blindbox", "time-ticket", "liuyao"):
         card = read(gift + "/card.txt").strip()
         check(card and card in shop and read(gift + "/guide.txt").startswith(card), gift)
+        send = read(gift + "/send.html")
+        check(card in send and send.count("<section id=") == 1
+              and f'<section id="{gift}"' in send and "<nav " not in send, gift + " single page")
+        check(f'href="./{gift}/send.html"' in shop, gift + " single link")
+
         if gift != "blindbox":
             for answer in read(gift + "/replies.txt").splitlines():
                 check(answer.partition("｜")[2] in shop, gift + " reply")
@@ -61,7 +66,7 @@ def verify():
                 check(all(s in item and s in shop for s in (toy["opening"], label, scene)), "box text")
             else:
                 check(scene not in shop and toy["name"] not in shop, "hidden story")
-    print("OK: 4 cards, 5 boxes, 15 actions, ticket source + script")
+    print("OK: 4 cards, 4 independent send pages, 5 boxes, 15 actions, ticket source + script")
 
 
 if __name__ == "__main__":
