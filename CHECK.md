@@ -40,8 +40,8 @@ from urllib.parse import urlencode, urlsplit, urlunsplit
 
 ```text
 python3 -IB check.py
-46 files match SHA256SUMS
-OK: 4 cards, 4 independent send pages, 5 boxes, 15 actions, ticket source + script, blind-play generation
+47 files match SHA256SUMS
+OK: 4 cards, 4 independent send pages, 5 boxes, 15 actions, ticket source + script, blind-play generation, pinned manifest
 ```
 
 [SHA256SUMS](SHA256SUMS) 涵蓋這一版的程式、素材、各作品指南及文字卡，略去首頁 README、這份索引與摘要清單本身。與同一份清單比對能發現檔案差異，無法證明來源身分。
@@ -53,3 +53,5 @@ OK: 4 cards, 4 independent send pages, 5 boxes, 15 actions, ticket source + scri
 ## 明文盲玩版與原單檔
 
 [盲玩引擎](blindbox/blindbox_play.py) 由 [build_blindbox.py](build_blindbox.py) 從原單檔生成，原有引擎邏輯保留。將故事、重抽回音等字面資料提取成 [JSON](blindbox/christmas_stories.json)；用標準庫 json 和 pathlib 讀取唯一同目錄 JSON，沒有載入或執行程式碼字串、網路或寫檔。原單檔沒有改動。這份設計讓收禮人可選擇審閱明文引擎，JSON 仍公開、可自行審查；並不是加密或無法偷看。ZIP 只含兩個相對路徑檔案。可執行 `python3 -B build_blindbox.py --check` 比對生成版本，不執行遊戲。
+
+收禮入口另提供 [機讀 manifest.json](blindbox/manifest.json)，只列盲玩引擎、故事資料、ZIP 和備用單檔的固定來源 commit、檔名、大小及 SHA256。此清單涵蓋遊戲檔案版本，不是最新說明頁版本，亦不是第三方安全認證。

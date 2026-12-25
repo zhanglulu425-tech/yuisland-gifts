@@ -82,7 +82,32 @@ def verify():
     for name in ("blindbox_play.py", "christmas_stories.json", "blindbox-play.zip"):
         digest = hashlib.sha256((ROOT / "blindbox" / name).read_bytes()).hexdigest()
         check(digest in shop and digest in read("blindbox/send.html"), name + " published digest")
-    print("OK: 4 cards, 4 independent send pages, 5 boxes, 15 actions, ticket source + script, blind-play generation")
+    # The compact machine-readable manifest describes only the published game files.
+    manifest = json.loads(read("blindbox/manifest.json"))
+    rev = manifest["source_commit"]
+    check(manifest["format"] == "yuisland-blindbox-v1" and re.fullmatch(r"[0-9a-f]{40}", rev), "manifest version")
+    expected = {
+        "blindbox_play.py": "engine",
+        "christmas_stories.json": "story_data",
+        "blindbox-play.zip": "bundle",
+        "christmas_blindbox.py": "optional_single_file",
+    }
+    check(len(manifest["files"]) == len(expected), "manifest entries")
+    for item in manifest["files"]:
+        name = item["filename"]
+        check(expected.pop(name, None) == item["role"], "manifest filename and role")
+        payload = (ROOT / "blindbox" / name).read_bytes()
+        check(item["bytes"] == len(payload) and item["sha256"] == hashlib.sha256(payload).hexdigest(),
+              "manifest digest " + name)
+        expected_url = f"https://raw.githubusercontent.com/zhanglulu425-tech/yuisland-gifts/{rev}/blindbox/{name}"
+        check(item["url"] == expected_url, "immutable file URL " + name)
+        if name != "blindbox-play.zip":
+            for page in (shop, read("blindbox/send.html"), read("blindbox/README.md")):
+                check(expected_url in page, "fixed Python asset link " + name)
+    check(not expected and "blindbox/manifest.json" in targets, "manifest coverage")
+    for page in (read("README.md"), read("blindbox/README.md"), shop, read("blindbox/send.html")):
+        check("manifest.json" in page and "/main/blindbox/" not in page, "manifest discoverability")
+    print("OK: 4 cards, 4 independent send pages, 5 boxes, 15 actions, ticket source + script, blind-play generation, pinned manifest")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,34 @@
+{
+  "format": "yuisland-blindbox-v1",
+  "source_commit": "47578eb43968cd1deeb8b728f8159d6860de9891",
+  "files": [
+    {
+      "filename": "blindbox_play.py",
+      "role": "engine",
+      "sha256": "e14b68b0d5b7af9ea8badcf4885896a29d014271a28396591ed56fa1bc9908a6",
+      "bytes": 13368,
+      "url": "https://raw.githubusercontent.com/zhanglulu425-tech/yuisland-gifts/47578eb43968cd1deeb8b728f8159d6860de9891/blindbox/blindbox_play.py"
+    },
+    {
+      "filename": "christmas_stories.json",
+      "role": "story_data",
+      "sha256": "e9bebefd962d2acd8c3c0cbe65c1346253a3ae6a0c95afbeb96b0b02df86662b",
+      "bytes": 7236,
+      "url": "https://raw.githubusercontent.com/zhanglulu425-tech/yuisland-gifts/47578eb43968cd1deeb8b728f8159d6860de9891/blindbox/christmas_stories.json"
+    },
+    {
+      "filename": "blindbox-play.zip",
+      "role": "bundle",
+      "sha256": "6aa8d086d742ef4b96a652d66f9780b17db02c0bff7f9e72c0f2b25eb91a1fc0",
+      "bytes": 9023,
+      "url": "https://raw.githubusercontent.com/zhanglulu425-tech/yuisland-gifts/47578eb43968cd1deeb8b728f8159d6860de9891/blindbox/blindbox-play.zip"
+    },
+    {
+      "filename": "christmas_blindbox.py",
+      "role": "optional_single_file",
+      "sha256": "5f437c796ba618651e5859487fc6b1f5cb80032ae7d076819fe026713516e8e5",
+      "bytes": 19624,
+      "url": "https://raw.githubusercontent.com/zhanglulu425-tech/yuisland-gifts/47578eb43968cd1deeb8b728f8159d6860de9891/blindbox/christmas_blindbox.py"
+    }
+  ]
+}

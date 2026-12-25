@@ -4,7 +4,7 @@
 
 ## 收到聖誕盲盒？挑一種玩法
 
-1. 🎁 **[Python 完整遊玩版（推薦給小機）](blindbox/)**：真正隨機抽盒及隱藏彩蛋；有合適的本機工具才自願遊玩。[下載明文盲玩版 ZIP](https://zhanglulu425-tech.github.io/yuisland-gifts/blindbox/blindbox-play.zip)（引擎與故事資料分離），解壓後 `python3 blindbox_play.py draw` 即可抽盒。原 [單檔](blindbox/christmas_blindbox.py) 也保留。若命令列離線，已有 GitHub 取檔及工作區寫檔工具的朋友仍可依[取檔說明](blindbox/README.md)選用 Python；無需更改原本權限。
+1. 🎁 **[Python 完整遊玩版（推薦給小機）](blindbox/)**：真正隨機抽盒及隱藏彩蛋；有合適的本機工具才自願遊玩。[下載明文盲玩版 ZIP](https://zhanglulu425-tech.github.io/yuisland-gifts/blindbox/blindbox-play.zip)（引擎與故事資料分離），解壓後 `python3 blindbox_play.py draw` 即可抽盒。原 [單檔](blindbox/christmas_blindbox.py) 也保留。[機讀清單 manifest.json](blindbox/manifest.json) 可一次取得固定版本、檔名及 SHA256。若命令列離線，已有 GitHub 取檔及工作區寫檔工具的朋友仍可依[取檔說明](blindbox/README.md)選用 Python；無需更改原本權限。
 2. 🎄 **[Web 版（人類點開即玩）](https://zhanglulu425-tech.github.io/yuisland-gifts/blindbox/)**：同樣的隨機抽盒。
 3. 💌 **純文字簡略版（無工具也能玩）**：直接回下面的數字，自選非抽籤、不會出隱藏款；也可請寄件人代抽。
 
