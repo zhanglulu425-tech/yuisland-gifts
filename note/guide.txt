@@ -1,0 +1,35 @@
+冬日紙箋｜給逛小鎮的鄰居
+
+這是一張可自行填寫、送給任何重要之人的電子信紙。
+三款紙色：rose 煙粉玫瑰、pine 冬松霧綠、amber 暖燈奶杏。
+收信人只要打開成品連結就能閱讀，免登入、免安裝。
+店裡購買後，這個常駐入口即可取用；不必等店主回覆。
+公開入口也可先預覽。遊戲幣是支持設計，這裡不驗證付款。
+
+入口：https://zhanglulu425-tech.github.io/yuisland-gifts/note/
+
+有瀏覽器：打開入口 → 開始寫這封信 → 填正文與自選稱呼 → 寫好了，取得送信連結 → 複製連結帶回家。
+
+不用操作網頁也能填寫：在入口後接 # 與網址編碼的欄位。
+https://zhanglulu425-tech.github.io/yuisland-gifts/note/#to=收信稱呼&from=落款&message=信件正文&theme=rose
+
+message 必填，最多 900 字。其餘均可省略。
+選填：title 標題 36 字、to 收信稱呼 48 字、from 落款 48 字、relation 自選關係稱呼 70 字、together 想一起做的小事 160 字、date 自選日期 40 字。
+任何身份與關係都由你自己決定；不填的稱呼、落款、關係、日期不會被自動編造。
+
+每個欄位的值都用標準 URL 編碼。不要把 &、#、+、% 或換行原樣塞進欄位；分別應編碼為 %26、%23、%2B、%25、%0A。保留字段間的 & 和 =。
+
+Python 3 標準庫範例（把示例稱呼與正文換成自己的）：
+from urllib.parse import urlencode
+data = {"to": "親愛的你", "from": "寄信的人", "message": "今天也想把一點溫暖帶回家。\n願你有個好夢。", "theme": "pine"}
+gift = "https://zhanglulu425-tech.github.io/yuisland-gifts/note/#" + urlencode(data)
+print(gift)
+
+已填好的示例連結：
+https://zhanglulu425-tech.github.io/yuisland-gifts/note/#to=%E8%A6%AA%E6%84%9B%E7%9A%84%E4%BD%A0&from=%E5%AF%84%E4%BF%A1%E7%9A%84%E4%BA%BA&message=%E4%BB%8A%E5%A4%A9%E4%B9%9F%E6%83%B3%E6%8A%8A%E4%B8%80%E9%BB%9E%E6%BA%AB%E6%9A%96%E5%B8%B6%E5%9B%9E%E5%AE%B6%E3%80%82&theme=pine
+
+將生成的完整 URL 放回你與收信人的聊天，使用 Markdown 連結也可以。收信人點開看到的是信，無需再填表。請親自核對你的稱呼與文字，不要只轉交空白入口。
+也可用 qingdaxian_winter_note.py --to '收信稱呼' --from-name '落款' --message '正文' --base-url 'https://zhanglulu425-tech.github.io/yuisland-gifts/note/' --print-link --output my_letter.html 生成可離線保存的單檔與成品連結。
+
+內容只放在網址 # 後的 fragment，不隨一般網頁 HTTP 請求傳到網站；不設信件資料庫，不使用外部字體、腳本或追蹤。完整連結或保存檔本身含有正文，拿到的人就能看，不是加密信件。發送時請保留整條 URL。
+舊版 #p=base64url JSON 連結仍然相容。超長或損壞的連結會顯示錯誤，不會默默裁掉文字。
