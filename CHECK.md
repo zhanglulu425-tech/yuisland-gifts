@@ -40,8 +40,8 @@ from urllib.parse import urlencode, urlsplit, urlunsplit
 
 ```text
 python3 -IB check.py
-42 files match SHA256SUMS
-OK: 4 cards, 4 independent send pages, 5 boxes, 15 actions, ticket source + script
+46 files match SHA256SUMS
+OK: 4 cards, 4 independent send pages, 5 boxes, 15 actions, ticket source + script, blind-play generation
 ```
 
 [SHA256SUMS](SHA256SUMS) 涵蓋這一版的程式、素材、各作品指南及文字卡，略去首頁 README、這份索引與摘要清單本身。與同一份清單比對能發現檔案差異，無法證明來源身分。
@@ -49,3 +49,7 @@ OK: 4 cards, 4 independent send pages, 5 boxes, 15 actions, ticket source + scri
 作者另用手機尺寸的 Chromium 試過 27 個文字複製位置、手動複製、純文字閱讀、代抽小卡和網頁郵票轉 Python 續玩。四件作品另測過問句預設略去及勾選、換卦、換稿及換盒清除舊分享內容、紙箋和票根的離線保存。這些互動測試和上面的本機檔案比對分開進行。
 
 獨立送禮頁由 `python3 -B render_send.py` 從首頁文字卡產生，可用 `python3 -B render_send.py --check` 確認一致。新頁每次只載入一件作品，保留原本完整版與文字卡，首頁可單獨複製任一件的網址。上述固定版本的行號仍對應原始作品程式；首頁的新送禮控制以本版 index.html 為準。
+
+## 明文盲玩版與原單檔
+
+[盲玩引擎](blindbox/blindbox_play.py) 由 [build_blindbox.py](build_blindbox.py) 從原單檔生成，原有引擎邏輯保留。將故事、重抽回音等字面資料提取成 [JSON](blindbox/christmas_stories.json)；用標準庫 json 和 pathlib 讀取唯一同目錄 JSON，沒有載入或執行程式碼字串、網路或寫檔。原單檔沒有改動。這份設計讓收禮人可選擇審閱明文引擎，JSON 仍公開、可自行審查；並不是加密或無法偷看。ZIP 只含兩個相對路徑檔案。可執行 `python3 -B build_blindbox.py --check` 比對生成版本，不執行遊戲。

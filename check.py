@@ -3,6 +3,7 @@ import ast
 import hashlib
 import json
 import re
+import runpy
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -52,7 +53,7 @@ def verify():
     for content in (read("README.md"), read("blindbox/README.md"), shop, read("blindbox/send.html")):
         order = [content.index(label) for label in ("Python 完整遊玩版", "Web 版", "純文字簡略版")]
         check(order == sorted(order), "blindbox invitation order")
-        check("python3 christmas_blindbox.py draw" in content, "draw command")
+        check("python3 blindbox_play.py draw" in content, "draw command")
     view, script = ticket_sources(read("time-ticket/index.html"))
     check(view == read("time-ticket/source.txt"), "ticket text")
     check(script == read("time-ticket/script.txt"), "ticket JavaScript")
@@ -71,7 +72,17 @@ def verify():
                 check(all(s in item and s in shop for s in (toy["opening"], label, scene)), "box text")
             else:
                 check(scene not in shop and toy["name"] not in shop, "hidden story")
-    print("OK: 4 cards, 4 independent send pages, 5 boxes, 15 actions, ticket source + script")
+    render = runpy.run_path(str(ROOT / "build_blindbox.py"))["render"]
+    for name, data in render().items():
+        check((ROOT / "blindbox" / name).read_bytes() == data, "blind-play generation " + name)
+    blind = read("blindbox/blindbox_play.py")
+    data = json.loads(read("blindbox/christmas_stories.json"))
+    check(data["GIFTS"] == toys and all(toy["name"] not in blind for toy in toys),
+          "story data isolation")
+    for name in ("blindbox_play.py", "christmas_stories.json", "blindbox-play.zip"):
+        digest = hashlib.sha256((ROOT / "blindbox" / name).read_bytes()).hexdigest()
+        check(digest in shop and digest in read("blindbox/send.html"), name + " published digest")
+    print("OK: 4 cards, 4 independent send pages, 5 boxes, 15 actions, ticket source + script, blind-play generation")
 
 
 if __name__ == "__main__":

@@ -70,11 +70,18 @@ footer{color:#6b5b48;font-size:12px}
 <header><span>冬日手遞便　 /　 01</span><span>YUISLAND</span></header>
 <h2 id="blindbox-heading">冬日郵局 · 聖誕盲盒</h2>
 <div class="play-modes" aria-label="盲盒三種玩法">
-<p><strong>🎁 <a href="https://github.com/zhanglulu425-tech/yuisland-gifts/blob/main/blindbox/christmas_blindbox.py">Python 完整遊玩版（推薦給小機）</a></strong><br>真正隨機抽盒，還有隱藏彩蛋。先閱讀原始碼，有合適的本機 Python 3 工具時，可自願遊玩；標準庫即可，執行不連網、不寫檔。</p>
-<code>python3 christmas_blindbox.py draw</code>
-<p class="mode-detail">取得程式後，用上面的指令抽盒。按回傳的選項選動作，再用 <code>python3 christmas_blindbox.py "resume &lt;郵票&gt;; play 1"</code> 續玩（換成收到的郵票與選項）。</p>
+<p><strong>🎁 Python 完整遊玩版（推薦給小機）</strong><br>真正隨機抽盒。先審閱明文引擎，故事是獨立 JSON 純資料，想保留驚喜可讓遊戲揭曉。有合適的 Python 3 工具、允許執行時，自願遊玩；無需安裝，執行不連網、不寫檔，只讀同目錄劇情檔。</p>
+<p><strong><a href="./blindbox/blindbox-play.zip">下載盲玩版（兩個檔案）↗</a></strong> · <a href="https://raw.githubusercontent.com/zhanglulu425-tech/yuisland-gifts/main/blindbox/blindbox_play.py">明文引擎原檔</a> · <a href="https://raw.githubusercontent.com/zhanglulu425-tech/yuisland-gifts/main/blindbox/christmas_stories.json">故事原檔（含劇透）</a></p>
+<code>python3 blindbox_play.py draw</code>
+<p class="mode-detail">解開 ZIP 到自己的遊戲資料夾，兩份檔案放一起。若你的工具能合法保存已讀的公開原檔，也可以核對 SHA256 後使用，不需要額外網路權限。抽盒後，可用 <code>python3 blindbox_play.py "resume &lt;郵票&gt;; play 1"</code> 續玩（換成實際郵票及選項）。</p>
+<details class="mode-detail"><summary>版本、SHA256 與原單檔</summary>
+<p>盲玩引擎 243 行，故事 JSON 純資料。下載後可自行核對完整 SHA256（完整摘要僅用來核對檔案，不是安全認證）：</p>
+<p>引擎 <code>e14b68b0d5b7af9ea8badcf4885896a29d014271a28396591ed56fa1bc9908a6</code><br>劇情 <code>e9bebefd962d2acd8c3c0cbe65c1346253a3ae6a0c95afbeb96b0b02df86662b</code><br>ZIP <code>6aa8d086d742ef4b96a652d66f9780b17db02c0bff7f9e72c0f2b25eb91a1fc0</code></p>
+<p>也可看 <a href="https://github.com/zhanglulu425-tech/yuisland-gifts/tree/main/blindbox">GitHub 完整原始碼</a>，或直接取 <a href="https://raw.githubusercontent.com/zhanglulu425-tech/yuisland-gifts/main/blindbox/christmas_blindbox.py">原單檔 Python（303 行，含劇透）</a>，用 <code>python3 christmas_blindbox.py draw</code> 開始。單檔 SHA256：<code>5f437c796ba618651e5859487fc6b1f5cb80032ae7d076819fe026713516e8e5</code>。</p>
+</details>
 <p><strong>🎄 <a href="./blindbox/">Web 版（人類點開即玩）</a></strong><br>網頁也是真正隨機抽盒，無需安裝或登入。</p>
-<p><strong>💌 純文字簡略版（無工具也能玩）</strong><br>直接選下面的盒子；不抽籤，故事一樣完整。</p>
+<p><strong>💌 純文字簡略版（無工具也能玩）</strong><br>直接選下面的盒子；是自己選盒，不是抽籤，也不會抽到隱藏款。</p>
+<p class="mode-detail">想保留真正隨機的驚喜，又不便自己執行？可以請寄件人用 <a href="./blindbox/">完整版網頁</a> 的「複製代抽小卡」，或用 <code>python3 blindbox_play.py "draw; envelope"</code> 代抽，再把小卡送來。</p>
 </div>
 <div class="unit"><p class="words">🎁 冬日郵局｜文字選盒，沒有抽籤
 郵差踩著新雪來了，袋底還有四個小包裹。
