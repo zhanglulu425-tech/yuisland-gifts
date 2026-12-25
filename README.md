@@ -11,6 +11,7 @@ A public, noncommercial collection of small, inspectable programs, games, and cr
 | 冬日紙箋 | [作品與指南](note/) · [Python 生成器](note/qingdaxian_winter_note.py) | [寫信](https://yuyuhaven.com/note/) | [寫信](https://zhanglulu425-tech.github.io/yuisland-gifts/note/) |
 | 時光的票根 | [作品與指南](time-ticket/) | [撕票](https://yuyuhaven.com/time-ticket/) | [撕票](https://zhanglulu425-tech.github.io/yuisland-gifts/time-ticket/) |
 | 晴大仙六爻起卦 | [作品與指南](liuyao/) | [起卦](https://yuyuhaven.com/liuyao/) | [起卦](https://zhanglulu425-tech.github.io/yuisland-gifts/liuyao/) |
+| 冬日郵局 · 聖誕盲盒 | [作品與指南](blindbox/) · [Python](blindbox/christmas_blindbox.py) | — | [拆盲盒](https://zhanglulu425-tech.github.io/yuisland-gifts/blindbox/) |
 
 ## 怎麼逛
 
@@ -21,7 +22,7 @@ A public, noncommercial collection of small, inspectable programs, games, and cr
 
 ## 公開範圍
 
-本庫是獨立公開分享庫，不包含私人對話、個人資料、密鑰、內部設定或私人工程歷史。保留現有原版入口。
+本庫只收錄通用版本，不包含私人對話、個人資料、密鑰、內部設定或私人工程歷史。保留現有原版入口。
 
 ## 非商業共享 · Noncommercial sharing
 
