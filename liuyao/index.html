@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-Hant" data-ritual-space="public">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100e10">
+<title>晴大仙六爻舖 · 起一卦</title>
+<link rel="preload" href="./eclipse-background.webp" as="image">
+<link rel="preload" href="./fox-closed.webp" as="image">
+<link rel="preload" href="./wind-button.webp" as="image">
+<link rel="preload" href="./fox-mechanism.webp" as="image">
+<link rel="preload" href="./reading-frame.webp" as="image" fetchpriority="low">
+<link rel="preload" href="./question-folded.webp" as="image" fetchpriority="low">
+<style>
+:root{color-scheme:dark;--ink:#1a1722;--gold:#e9c694;--light:#f9ecd8;--dim:#d1bdab;--paper:#f4e8d6;--paper-ink:#302520;--serif:"Songti TC","Noto Serif CJK TC","PMingLiU",serif;--sans:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans CJK TC",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#100e10}
+body{position:fixed;inset:0;isolation:isolate;color:var(--light);font:16px/1.6 var(--sans)}
+.scene{position:absolute;inset:0;z-index:-1;pointer-events:none;background:#100e10}
+.scene::before,.scene::after{content:"";position:absolute;inset:0;pointer-events:none}
+.scene::before{background:url("./eclipse-background.webp") 50% 49% / cover no-repeat}
+.scene::after{background:radial-gradient(ellipse at 50% 64%,transparent 18%,#100d110f 66%,#100d1139 100%);transition:background-color .36s ease}
+body:has(#device[hidden]) .scene::after{background-color:#110e14a6}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,textarea:focus-visible{outline:2px solid #e6a85c;outline-offset:4px}
+/* A single quiet exit for both screens; the reading's own × still returns to the device. */
+.annex-exit{position:absolute;z-index:3;left:max(10px,env(safe-area-inset-left));top:max(9px,env(safe-area-inset-top));display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#f6d9ad;background:#100e1099;text-decoration:none}
+.annex-exit:focus-visible,.annex-exit:hover{background:#241b23;outline:1px solid #e9c694}
+.annex-exit svg{display:block;width:19px;height:19px;pointer-events:none}
+.shell{position:absolute;inset:0;max-width:700px;margin:auto;overflow:hidden;container-type:inline-size}
+.hero{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;padding:max(24px,env(safe-area-inset-top)) clamp(12px,3vw,24px) max(48px,calc(env(safe-area-inset-bottom) + 28px));text-align:center;container-type:size}
+.stage{position:relative;width:100%;margin:auto;isolation:isolate}
+.stage::before{content:"";position:absolute;z-index:-1;inset:0 -2%;background:radial-gradient(ellipse 47% 32% at 50% 67%,#ab795d30 0%,#72433522 57%,transparent 100%);pointer-events:none}
+.mechanism{position:relative;isolation:isolate;margin:0 auto;width:min(100%,510px,calc(max(120px,100svh - 212px)*.595));width:min(100%,510px,calc(max(120px,100cqh - clamp(102px,31cqw,132px) - 6px)*.595));aspect-ratio:854/1431;pointer-events:none}
+.mechanism::before{content:"";position:absolute;left:12.88%;top:95.60%;width:74.47%;height:3.21%;border-radius:50%;background:#100c1985}
+.mechanism .still{position:absolute;display:block;width:127.166%;height:auto;max-width:none;left:-13.583%;top:0}
+.mechanism .still-closed{width:106.184%;left:-3.162%;top:19.567%}
+.motion-art{position:absolute;inset:0}
+.motion-art svg{display:block;width:100%;height:100%;overflow:visible}
+.device-actions{position:relative;width:100%;display:grid;place-items:center}
+.art-action{position:relative;isolation:isolate;display:inline-grid;place-items:center;width:clamp(152px,46cqw,196px);aspect-ratio:3/2;min-height:54px;margin:-2px auto 0;padding:0;border:0;border-radius:38%;background:transparent;color:#442b27;font:750 20px/1.25 var(--serif);letter-spacing:.09em;transition:filter .15s ease,transform .15s ease}
+.art-action img{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;filter:drop-shadow(0 6px 9px #0e091d44)}
+.art-action span{padding-inline:13px;transform:translateY(3px);white-space:nowrap}
+.art-action:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
+.art-action:active:not(:disabled){transform:translateY(1px)}
+.art-action:disabled{cursor:wait}
+.closed-lid,.closed-body{opacity:1}
+.open-lid{transform:translateY(426px);opacity:0}
+.open-base,.dangles,.glint,.crack-glow,.room-glow,.mote{opacity:0}
+.stage[data-phase=opening] .closed-lid{animation:closed-lift 1080ms cubic-bezier(.32,.04,.23,1) both}
+.stage[data-phase=opening] .open-lid{animation:open-lift 1080ms cubic-bezier(.32,.04,.23,1) both}
+.stage[data-phase=opening] .closed-body{animation:closed-base 600ms linear both}
+.stage[data-phase=opening] .open-base{animation:open-base 600ms linear both}
+.stage[data-phase=opening] .dangles{animation:chains-in 1040ms ease both}
+.stage[data-phase=opening] .room-glow{animation:bloom 1080ms ease both;transform-origin:543px 937px}
+.stage[data-phase=opening] .crack-glow{animation:crack 840ms ease both;transform-origin:543px 937px}
+.stage[data-phase=opening] .mote{animation:dust 760ms ease-out both;animation-delay:calc(150ms + var(--i)*50ms)}
+.stage[data-phase=opening] .glint{animation:coin-glow 540ms ease both;animation-delay:calc(660ms + var(--i)*89ms)}
+@keyframes closed-lift{0%{transform:translateY(0);opacity:1}16%{transform:translateY(0);opacity:1}27%{opacity:1}42%{opacity:0}100%{transform:translateY(-426px);opacity:0}}
+@keyframes open-lift{0%,16%{transform:translateY(426px);opacity:0}27%{opacity:0}42%{opacity:1}100%{transform:translateY(0);opacity:1}}
+@keyframes closed-base{0%,35%{opacity:1}71%,100%{opacity:0}}
+@keyframes open-base{0%,35%{opacity:0}71%,100%{opacity:1}}
+@keyframes chains-in{0%,27%{opacity:0;transform:translateY(-11px)}58%{opacity:.88}100%{opacity:1;transform:translateY(0)}}
+@keyframes bloom{0%{opacity:0;transform:scale(.85,.48)}17%{opacity:.32}35%{opacity:.67;transform:scale(1.09,1.34)}65%{opacity:.24}100%{opacity:0;transform:scale(1.2,1.5)}}
+@keyframes crack{0%{opacity:0;transform:translateY(0) scale(.36,.40)}18%{opacity:.47;transform:translateY(0) scale(.86,.63)}38%{opacity:.72;transform:translateY(-35px) scale(1,1.73)}65%{opacity:.16;transform:translateY(-79px) scale(.87,2.1)}100%{opacity:0;transform:translateY(-112px) scale(.68,2.25)}}
+@keyframes dust{0%{opacity:0;transform:translate(0,9px)}28%{opacity:.68}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@keyframes coin-glow{0%{opacity:0}38%{opacity:.69}100%{opacity:0}}
+.result{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;padding:max(18px,env(safe-area-inset-top)) clamp(12px,3vw,24px) 0}
+.result-scroll{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable both-edges;padding:6px 0 max(54px,calc(env(safe-area-inset-bottom) + 44px))}
+.result-scroll:focus-visible{outline:none}
+.result-scroll:focus-visible .slip{filter:drop-shadow(0 8px 22px #eac4904d)}
+.slip{--frame-top:clamp(56px,18cqw,117px);--frame-bottom:clamp(48px,14.4cqw,94px);--frame-side:clamp(18px,6.2cqw,40px);max-width:650px;margin:0 auto;padding:1px clamp(8px,2cqw,14px) 11px;color:var(--paper-ink);border-style:solid;border-color:transparent;border-width:var(--frame-top) var(--frame-side) var(--frame-bottom);border-image:url("./reading-frame.webp") 320 110 256 110 fill / 1 / 0 stretch;scroll-margin-top:12px;overflow-wrap:anywhere;filter:drop-shadow(0 10px 20px #0a061d56)}
+.slip.revealed{animation:paper-open .35s ease-out both;transform-origin:50% 0}
+@keyframes paper-open{0%{opacity:0}100%{opacity:1}}
+.slip-top{position:relative;padding:3px 38px 0 0}
+.hex-quick{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;margin:0;color:var(--paper-ink);font:700 clamp(1.375rem,6.5cqw,2.125rem)/1.24 var(--serif);letter-spacing:.012em}
+.hex-quick span{white-space:nowrap}
+.hex-quick .hex-direction{font:550 .73em/1 var(--sans);color:#976746}
+.slip-top .return-mark{position:absolute;right:-9px;top:-7px;color:#7b533b}
+.slip-top .return-mark:hover{background:#c998681e}
+.moving{margin:6px 0 0;color:#803e32;font:550 .875rem/1.55 var(--sans);letter-spacing:.01em}
+.hex-list{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 24px;padding:16px 0}
+.hex-card{min-width:0;border-top:1px solid #9a705b43;padding-top:10px}
+.hex-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 9px;margin:0;font:650 1rem/1.4 var(--serif)}
+.hex-name{color:#4e322b}
+.hex-kind{color:#754a3b;font:600 .875rem/1.4 var(--sans);letter-spacing:.08em}
+.hex-note{font:400 clamp(1.0625rem,4.5cqw,1.1875rem)/1.68 var(--serif);margin:5px 0 0;line-break:strict;overflow-wrap:break-word;color:#302520}
+.lines{list-style:none;margin:0;padding:1px 0 7px}
+.lines li{display:grid;grid-template-columns:3.2em minmax(64px,1fr) 4.5em;gap:10px;align-items:center;min-height:30px;border-bottom:1px solid #8f745834;color:#604c41;font-size:.875rem}
+.lines li>span:last-child{text-align:right;white-space:nowrap}
+.lines li .is-moving{color:#873d33;font-weight:750}
+.y-mark{display:flex;align-items:center;gap:9px;width:min(100%,140px)}
+.y-mark i{display:block;width:100%;height:3px;border-radius:2px;background:#463632}
+.controls{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:5px 7px;margin-top:5px}
+.slip-action{position:relative;min-width:44px;min-height:44px;padding:5px 8px;border:0;border-radius:8px;background:transparent;color:#644530;font:650 .875rem/1.25 var(--sans)}
+.slip-action:hover,.slip-action:focus-visible{background:#b7884c24}
+.slip-action:active{background:#b7884c38}
+.copybox{margin-top:4px;width:100%;min-height:105px;border:1px solid #b39470;border-radius:7px;padding:8px;background:#fff7e9;color:#322620;font:1rem/1.5 var(--sans)}
+.copybox:focus-visible{outline-color:#7d3e2c}
+.question-tab,.return-mark{display:inline-grid;place-items:center;min-width:44px;min-height:44px;padding:4px;border:0;border-radius:50%;background:transparent;color:var(--gold);line-height:1}
+.question-tab:hover,.return-mark:hover{background:#e9c69415}
+.question-tab svg{display:block;width:23px;height:36px;pointer-events:none;filter:drop-shadow(0 2px 4px #110b1e68);transform-origin:50% 0;transition:transform .2s ease}
+.question-tab:hover svg{transform:rotate(-3deg)}
+.question-tab[data-unfolded] svg{visibility:hidden}
+.question-tab .note-dot{position:absolute;top:5px;right:6px;width:5px;height:5px;border-radius:50%;background:#f3cf95}
+.question-tab{position:relative}
+.slip-question{z-index:1;flex:none;width:clamp(58px,18cqw,81px);min-height:clamp(61px,18cqw,77px);margin-right:auto;padding:0;border-radius:8px}
+.slip-question svg{width:clamp(35px,11cqw,49px);height:auto;transform:translate(-4px,2px) rotate(-11deg);filter:drop-shadow(2px 3px 3px #6c492e45);transform-origin:center}
+.slip-question:hover svg{transform:translate(-4px,0) rotate(-8deg)}
+.slip-question:hover{background:transparent}
+.slip-question:focus-visible{outline:none}
+.slip-question:focus-visible svg{filter:drop-shadow(0 0 4px #aa681da3) drop-shadow(1px 3px 3px #79603955)}
+.slip-question .note-dot{right:7px;top:8px;background:#a87235}
+.device-note{position:absolute;z-index:2;top:50%;left:calc(50% + clamp(78px,24cqw,101px));transform:translateY(-54%);min-width:51px;min-height:60px;padding:4px}
+.device-note svg{width:30px;height:47px}
+.return-mark svg{display:block;width:18px;height:18px;pointer-events:none}
+.question-dialog{--paper-width:clamp(172px,calc((100svh - 56px)*.535),314px);position:fixed;inset:auto;left:50%;top:var(--note-y,50%);transform:translate(-50%,-50%);width:min(calc(100vw - 18px),calc(var(--paper-width) + 24px));max-width:none;max-height:calc(var(--note-vh,100dvh) - 14px);margin:0;padding:5px 12px;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;color:var(--light);background:transparent;border:0}
+.question-dialog::backdrop{background:radial-gradient(ellipse at 55% 59%,#1b10194a,#130d1991)}
+.question-paper{position:relative;max-width:var(--paper-width);margin:0 auto;aspect-ratio:720/1340;transform-origin:50% 0}
+.question-paper>svg{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 12px 18px #170a16a3)}
+.question-paper textarea{position:absolute;left:17.3%;width:65%;top:57.6%;height:31%;padding:0 4px;margin:0;border:0;border-radius:3px;resize:none;overflow:auto;overscroll-behavior:contain;background:transparent;color:#402c22;caret-color:#402c22;font:600 16px/1.4 var(--serif);line-height:max(21px,calc(var(--paper-width)*.0874));letter-spacing:.02em}
+.question-paper textarea:focus-visible{outline:1px solid #a7733d44;outline-offset:2px;background:#fff0dd23}
+.question-paper textarea::placeholder{color:#805e49;opacity:1}
+.coin-seat{position:absolute;inset:0 1% auto;height:43%;margin:0;z-index:2;pointer-events:none}
+.coin-close{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:16%;background:transparent;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.coin-close:active{background:radial-gradient(circle 32px at 50% 84%,#ffdb8d66,transparent 90%)}
+.coin-close:focus-visible{outline:none}
+.coin-close:focus-visible::after{content:"";position:absolute;left:50%;top:84%;width:clamp(37px,16%,55px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 2px #986039,0 0 14px #ffdb8d99;pointer-events:none}
+.question-dialog[data-paper-motion] :is(.coin-seat,textarea){visibility:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:580px){.hex-list:has(.hex-card:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px) and (orientation:portrait){
+ .scene::before{inset:5.8svh 0 auto;height:max(56.28vw,55.16svh);background-size:auto 100%;background-position:50% 0;-webkit-mask-image:linear-gradient(transparent,#000 13%,#000 73%,transparent);mask-image:linear-gradient(transparent,#000 13%,#000 73%,transparent)}
+ .result-scroll{scrollbar-width:thin;scrollbar-color:#9470468c transparent}
+}
+@media(max-width:520px){.slip{--frame-side:clamp(18px,7cqw,32px)}}
+@media(max-width:350px){.lines li{gap:6px;grid-template-columns:3em minmax(41px,1fr) 4.4em}.slip-top{padding-right:34px}.hex-quick{font-size:1.1875rem;gap:2px 5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true"></div>
+
+<main class="shell">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+<defs><symbol id="return-glyph" viewBox="0 0 20 20"><path d="M5 5l10 10m0-10L5 15" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/></symbol><clipPath id="question-fold-outline" clipPathUnits="userSpaceOnUse">
+<path d="M560 105 Q571 131 597 139 Q667 150 723 200 H887 Q909 200 908 225 L907 443 Q921 520 892 546 L895 1205 Q895 1233 871 1233 H252 Q226 1233 227 1204 L225 546 Q208 521 211 479 L215 225 Q214 200 238 199 H397 Q452 151 526 139 Q551 132 560 105Z"/>
+</clipPath></defs></svg>
+<section class="hero" id="device" aria-labelledby="title">
+<h1 class="sr" id="title">晴大仙六爻舖</h1>
+
+<div class="stage" id="stage" data-phase="rest">
+<div class="mechanism" aria-hidden="true">
+<img class="still still-closed" id="rest-art" src="./fox-closed.webp" alt="" width="1086" height="1448" decoding="async">
+<img class="still" id="settled-art" src="./fox-mechanism.webp" alt="" width="1086" height="1448" decoding="async" hidden>
+<div class="motion-art" id="motion-art"></div>
+<template id="wind-frames">
+<svg viewBox="116 0 854 1431" xmlns="http://www.w3.org/2000/svg" focusable="false">
+<defs>
+  <image id="art" width="1086" height="1448" href="./fox-mechanism.webp"/>
+  <image id="closed-art" width="1086" height="1448" href="./fox-closed.webp"/>
+  <clipPath id="cap"><rect width="1086" height="526"/></clipPath>
+  <clipPath id="dangle"><rect y="525" width="1086" height="430"/></clipPath>
+  <clipPath id="before-tray"><rect width="1086" height="935"/></clipPath>
+  <clipPath id="tray"><rect y="914" width="1086" height="534"/></clipPath>
+  <clipPath id="closed-cap" clipPathUnits="userSpaceOnUse"><path d="M0 0H1086V828H867Q809 800 726 833Q659 793 599 827Q577 833 548 849Q512 836 484 827Q436 799 376 834Q301 802 216 828H0Z"/></clipPath>
+  <clipPath id="closed-foot"><path d="M0 826H216Q301 800 376 832Q436 797 484 825Q512 834 548 847Q577 831 599 825Q659 791 726 831Q809 798 867 826H1086V1448H0Z"/></clipPath>
+  <radialGradient id="bloom"><stop stop-color="#ffe1aa" stop-opacity=".72"/><stop offset=".52" stop-color="#ffbc6c" stop-opacity=".30"/><stop offset="1" stop-color="#f8ae69" stop-opacity="0"/></radialGradient>
+  <radialGradient id="seam-light"><stop stop-color="#fff1cc" stop-opacity=".93"/><stop offset=".36" stop-color="#ffdb9d" stop-opacity=".67"/><stop offset="1" stop-color="#f1a961" stop-opacity="0"/></radialGradient>
+  <radialGradient id="spark"><stop stop-color="#fff6cc" stop-opacity=".9"/><stop offset="1" stop-color="#f3bc75" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse class="room-glow" cx="543" cy="937" rx="358" ry="175" fill="url(#bloom)"/>
+<g class="closed-body" id="closed-base"><g transform="translate(89 280) scale(.835)"><g clip-path="url(#closed-foot)"><use href="#closed-art"/></g></g></g>
+<g clip-path="url(#before-tray)"><g class="open-lid" id="same-cap">
+  <g clip-path="url(#dangle)" class="dangles"><use href="#art"/></g>
+  <g clip-path="url(#cap)"><use href="#art"/></g>
+</g></g>
+<g class="closed-lid" id="lulu-cap"><g transform="translate(89 280) scale(.835)"><g clip-path="url(#closed-cap)"><use href="#closed-art"/></g></g></g>
+<g clip-path="url(#tray)" class="open-base" id="fixed-base"><use href="#art"/></g>
+<ellipse class="crack-glow" cx="543" cy="952" rx="321" ry="72" fill="url(#seam-light)"/>
+<g fill="#ffe2aa">
+  <circle class="mote" style="--i:0;--dx:-29px;--dy:-83px" cx="358" cy="934" r="4"/>
+  <circle class="mote" style="--i:1;--dx:14px;--dy:-98px" cx="480" cy="913" r="4.5"/>
+  <circle class="mote" style="--i:2;--dx:41px;--dy:-119px" cx="557" cy="936" r="3.2"/>
+  <circle class="mote" style="--i:3;--dx:29px;--dy:-80px" cx="635" cy="930" r="4.6"/>
+  <circle class="mote" style="--i:4;--dx:55px;--dy:-93px" cx="715" cy="945" r="3.5"/>
+</g>
+<g fill="url(#spark)">
+  <ellipse class="glint" style="--i:0" cx="320" cy="771" rx="63" ry="72"/>
+  <ellipse class="glint" style="--i:1" cx="409" cy="671" rx="60" ry="68"/>
+  <ellipse class="glint" style="--i:2" cx="440" cy="855" rx="68" ry="74"/>
+  <ellipse class="glint" style="--i:3" cx="626" cy="777" rx="66" ry="71"/>
+  <ellipse class="glint" style="--i:4" cx="703" cy="656" rx="65" ry="68"/>
+  <ellipse class="glint" style="--i:5" cx="751" cy="824" rx="66" ry="71"/>
+</g>
+</svg>
+</template>
+</div>
+<div class="device-actions"><button type="button" class="art-action" id="turn" aria-controls="result" aria-expanded="false"><img src="./wind-button.webp" alt="" aria-hidden="true" width="1536" height="1024"><span id="turn-label">起卦</span></button><button type="button" class="question-tab device-note" data-question-tab aria-label="問事簽" aria-haspopup="dialog" aria-controls="question-dialog"><svg viewBox="206 103 713 1139" width="713" height="1139" aria-hidden="true" focusable="false"><image href="./question-folded.webp" width="1122" height="1402" clip-path="url(#question-fold-outline)"/></svg><span class="note-dot" aria-hidden="true" hidden></span></button></div>
+</div>
+</section>
+<div class="result" id="result" hidden>
+<div class="result-scroll" id="result-scroll" role="region" aria-label="卦單內容" tabindex="0">
+<section class="slip" id="slip" aria-labelledby="result-title">
+<header class="slip-top">
+<h2 class="sr" id="result-title" tabindex="-1">六爻卦單</h2>
+<p class="hex-quick"><span id="summary-base"></span><span class="hex-direction" id="summary-direction" aria-hidden="true" hidden>→</span><span id="summary-changed" hidden></span></p>
+<p class="moving" id="moves"></p>
+<button type="button" class="return-mark" id="back-to-device" aria-label="回簽筒"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="#return-glyph"/></svg></button>
+</header>
+<div class="hex-list" id="hex-list"></div>
+<ol class="lines" id="lines" reversed aria-label="爻位，上爻到初爻"></ol>
+<div class="controls">
+<button type="button" class="question-tab slip-question" data-question-tab aria-label="問事簽" aria-haspopup="dialog" aria-controls="question-dialog"><svg viewBox="206 103 713 1139" width="713" height="1139" aria-hidden="true" focusable="false"><image href="./question-folded.webp" width="1122" height="1402" clip-path="url(#question-fold-outline)"/></svg><span class="note-dot" aria-hidden="true" hidden></span></button>
+<button class="slip-action" type="button" id="copy">複製</button>
+<button class="slip-action" type="button" id="reset">再起一卦</button>
+</div>
+<label class="sr" for="copybox">可手動複製的卦單</label><textarea id="copybox" class="copybox" readonly hidden></textarea>
+<span class="sr" id="copied" role="status"></span>
+</section>
+</div>
+</div>
+<dialog class="question-dialog" id="question-dialog" aria-labelledby="question-title">
+ <h2 class="sr" id="question-title" tabindex="-1">問事簽</h2>
+ <div class="question-paper" id="question-paper">
+ <svg viewBox="201 17 720 1340" width="720" height="1340" aria-hidden="true" focusable="false">
+ <defs><clipPath id="question-open-outline" clipPathUnits="userSpaceOnUse"><path d="M560 24 Q571 51 606 59 Q666 65 722 117 H877 Q901 117 899 143 L899 276 Q904 319 906 346 Q907 373 891 391 L856 590 Q876 598 877 626 V1320 Q878 1354 853 1354 H267 Q241 1354 242 1320 V623 Q242 599 260 588 L226 398 Q210 374 214 339 Q216 312 221 272 V144 Q221 116 241 116 H395 Q455 66 513 59 Q547 51 560 24Z"/></clipPath></defs>
+ <image href="./question-open.webp" width="1122" height="1402" clip-path="url(#question-open-outline)"/>
+ </svg>
+ <label class="sr" for="question-text">寫下想問的事</label>
+ <textarea id="question-text" placeholder="⋯" maxlength="240" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="question-local"></textarea>
+ <form class="coin-seat" method="dialog"><button id="question-close" class="coin-close" type="submit" value="fold" aria-label="點上蓋或銅錢收簽"></button></form>
+ </div>
+ <span class="sr" id="question-local">文字只留在這個分頁</span>
+</dialog>
+<div id="spoken" class="sr" aria-live="polite" aria-atomic="true"></div>
+</main>
+<script id="source-data" type="application/json">{"111111":{"title":"乾為天","judgment":"乾：元亨，利貞。"},"111000":{"title":"地天泰","judgment":"泰：小往大來，吉亨。"},"111100":{"title":"雷天大壯","judgment":"大壯：利貞。"},"111010":{"title":"水天需","judgment":"需：有孚，光亨，貞吉，利涉大川。"},"111001":{"title":"山天大畜","judgment":"大畜：利貞。不家食吉，利涉大川。"},"111011":{"title":"風天小畜","judgment":"小畜：亨。密雲不雨，自我西郊。"},"111101":{"title":"火天大有","judgment":"大有：元亨。"},"111110":{"title":"澤天夬","judgment":"夬：揚于王庭，孚號有厲。告自邑，不利即戎，利有攸往。"},"000111":{"title":"天地否","judgment":"否：否之匪人，不利君子貞，大往小來。"},"000000":{"title":"坤為地","judgment":"坤：元亨，利牝馬之貞。君子有攸往，先迷後得主，利。西南得朋，東北喪朋，安貞吉。"},"000100":{"title":"雷地豫","judgment":"豫：利建侯，行師。"},"000010":{"title":"水地比","judgment":"比：吉。原筮，元永貞，无咎。不寧方來，後夫凶。"},"000001":{"title":"山地剝","judgment":"剝：不利有攸往。"},"000011":{"title":"風地觀","judgment":"觀：盥而不薦，有孚顒若。"},"000101":{"title":"火地晉","judgment":"晉：康侯用錫馬蕃庶，晝日三接。"},"000110":{"title":"澤地萃","judgment":"萃：亨。王假有廟，利見大人，亨。利貞。用大牲吉，利有攸往。"},"100111":{"title":"天雷无妄","judgment":"无妄：元亨，利貞。其匪正有眚，不利有攸往。"},"100000":{"title":"地雷復","judgment":"復：亨。出入无疾，朋來无咎。反復其道，七日來復，利有攸往。"},"100100":{"title":"震為雷","judgment":"震：亨。震來虩虩，笑言啞啞。震驚百里，不喪匕鬯。"},"100010":{"title":"水雷屯","judgment":"屯：元亨，利貞。勿用有攸往，利建侯。"},"100001":{"title":"山雷頤","judgment":"頤：貞吉。觀頤，自求口實。"},"100011":{"title":"風雷益","judgment":"益：利有攸往，利涉大川。"},"100101":{"title":"火雷噬嗑","judgment":"噬嗑：亨。利用獄。"},"100110":{"title":"澤雷隨","judgment":"隨：元亨，利貞，无咎。"},"010111":{"title":"天水訟","judgment":"訟：有孚，窒惕，中吉，終凶。利見大人，不利涉大川。"},"010000":{"title":"地水師","judgment":"師：貞，丈人吉，无咎。"},"010100":{"title":"雷水解","judgment":"解：利西南。无所往，其來復吉。有攸往，夙吉。"},"010010":{"title":"坎為水","judgment":"習坎：有孚，維心亨，行有尚。"},"010001":{"title":"山水蒙","judgment":"蒙：亨。匪我求童蒙，童蒙求我。初筮告，再三瀆，瀆則不告。利貞。"},"010011":{"title":"風水渙","judgment":"渙：亨。王假有廟，利涉大川，利貞。"},"010101":{"title":"火水未濟","judgment":"未濟：亨。小狐汔濟，濡其尾，无攸利。"},"010110":{"title":"澤水困","judgment":"困：亨，貞大人吉，无咎。有言不信。"},"001111":{"title":"天山遯","judgment":"遯：亨，小利貞。"},"001000":{"title":"地山謙","judgment":"謙：亨，君子有終。"},"001100":{"title":"雷山小過","judgment":"小過：亨，利貞。可小事，不可大事。飛鳥遺之音，不宜上，宜下，大吉。"},"001010":{"title":"水山蹇","judgment":"蹇：利西南，不利東北。利見大人，貞吉。"},"001001":{"title":"艮為山","judgment":"艮：艮其背，不獲其身。行其庭，不見其人，无咎。"},"001011":{"title":"風山漸","judgment":"漸：女歸吉，利貞。"},"001101":{"title":"火山旅","judgment":"旅：小亨，旅貞吉。"},"001110":{"title":"澤山咸","judgment":"咸：亨，利貞，取女吉。"},"011111":{"title":"天風姤","judgment":"姤：女壯，勿用取女。"},"011000":{"title":"地風升","judgment":"升：元亨。用見大人，勿恤，南征吉。"},"011100":{"title":"雷風恆","judgment":"恆：亨，无咎，利貞。利有攸往。"},"011010":{"title":"水風井","judgment":"井：改邑不改井，无喪无得，往來井井。汔至，亦未繘井，羸其瓶，凶。"},"011001":{"title":"山風蠱","judgment":"蠱：元亨，利涉大川。先甲三日，後甲三日。"},"011011":{"title":"巽為風","judgment":"巽：小亨，利有攸往，利見大人。"},"011101":{"title":"火風鼎","judgment":"鼎：元吉，亨。"},"011110":{"title":"澤風大過","judgment":"大過：棟橈，利有攸往，亨。"},"101111":{"title":"天火同人","judgment":"同人：同人于野，亨。利涉大川，利君子貞。"},"101000":{"title":"地火明夷","judgment":"明夷：利艱貞。"},"101100":{"title":"雷火豐","judgment":"豐：亨。王假之，勿憂，宜日中。"},"101010":{"title":"水火既濟","judgment":"既濟：亨小。利貞。初吉終亂。"},"101001":{"title":"山火賁","judgment":"賁：亨。小利有攸往。"},"101011":{"title":"風火家人","judgment":"家人：利女貞。"},"101101":{"title":"離為火","judgment":"離：利貞，亨。畜牝牛吉。"},"101110":{"title":"澤火革","judgment":"革：巳日乃孚，元亨。利貞。悔亡。"},"110111":{"title":"天澤履","judgment":"履：履虎尾，不咥人，亨。"},"110000":{"title":"地澤臨","judgment":"臨：元亨，利貞。至于八月有凶。"},"110100":{"title":"雷澤歸妹","judgment":"歸妹：征凶，无攸利。"},"110010":{"title":"水澤節","judgment":"節：亨。苦節不可貞。"},"110001":{"title":"山澤損","judgment":"損：有孚，元吉，无咎，可貞，利有攸往。曷之用？二簋可用享。"},"110011":{"title":"風澤中孚","judgment":"中孚：豚魚吉，利涉大川，利貞。"},"110101":{"title":"火澤睽","judgment":"睽：小事吉。"},"110110":{"title":"兌為澤","judgment":"兌：亨，利貞。"}}</script>
+<script src="./ritual.js" defer></script>
+</body>
+</html>
