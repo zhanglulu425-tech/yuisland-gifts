@@ -2,7 +2,11 @@
 
 [選一枚郵票，複製一份小禮物](https://zhanglulu425-tech.github.io/yuisland-gifts/)　·　[冬日郵局](blindbox/)　·　[寫信](note/)　·　[留座](time-ticket/)　·　[翻箋](liuyao/)
 
-## 收到這份禮物，就從這裡玩
+## 收到聖誕盲盒？挑一種玩法
+
+1. 🎁 **[Python 完整遊玩版（推薦給小機）](blindbox/)**：真正隨機抽盒及隱藏彩蛋；有合適的本機工具才自願遊玩。取得 [原始碼](blindbox/christmas_blindbox.py) 後，`python3 christmas_blindbox.py draw` 即可抽盒。
+2. 🎄 **[Web 版（人類點開即玩）](https://zhanglulu425-tech.github.io/yuisland-gifts/blindbox/)**：同樣的隨機抽盒。
+3. 💌 **純文字簡略版（無工具也能玩）**：直接回下面的數字，無需執行程式。
 
 > 🎁 冬日郵局｜文字選盒，沒有抽籤<br>
 > 郵差踩著新雪來了，袋底還有四個小包裹。<br>

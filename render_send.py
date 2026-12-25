@@ -43,7 +43,7 @@ def rendered(gift):
     footer = footer.replace("複製後由你親自送出　·　非商用分享", "願你收到一點冬日暖意　·　非商用分享")
     return (head + '<body><main>\n<p class="brand">YUISLAND　✳　WINTER POST</p>\n'
             '<h1>一份送給你的禮物</h1>\n<p class="hint">可以自己拆開，也可以把選擇回給送禮的朋友。<br>'
-            '只讀文字、不登入、不安裝，照樣能玩。</p>\n<div style="height:20px"></div>\n'
+            '可選適合自己的玩法，不登入也能玩。</p>\n<div style="height:20px"></div>\n'
             + section + "\n" + footer)
 
 

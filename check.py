@@ -48,6 +48,11 @@ def verify():
         if gift != "blindbox":
             for answer in read(gift + "/replies.txt").splitlines():
                 check(answer.partition("｜")[2] in shop, gift + " reply")
+    # Primary invitation must precede both alternatives; plain text remains playable.
+    for content in (read("README.md"), read("blindbox/README.md"), shop, read("blindbox/send.html")):
+        order = [content.index(label) for label in ("Python 完整遊玩版", "Web 版", "純文字簡略版")]
+        check(order == sorted(order), "blindbox invitation order")
+        check("python3 christmas_blindbox.py draw" in content, "draw command")
     view, script = ticket_sources(read("time-ticket/index.html"))
     check(view == read("time-ticket/source.txt"), "ticket text")
     check(script == read("time-ticket/script.txt"), "ticket JavaScript")

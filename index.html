@@ -32,6 +32,10 @@ button{background:var(--ink);color:white;padding:9px 20px;font-weight:600;font-s
 button:active{transform:translateY(1px)}
 :focus-visible{outline:3px solid #b7781c;outline-offset:3px}
 .perforation{margin:24px 0 17px;border-top:1px dashed #c4b499}
+.play-modes{margin:12px 0 18px;padding:4px 14px 8px;border-left:3px solid var(--ink);background:#faf4e8;border-radius:4px;font-size:14px;line-height:1.6}
+.play-modes p{margin:10px 0}
+.play-modes code{font-size:12px;overflow-wrap:anywhere;color:#31473b}
+.play-modes .mode-detail{font-size:12px;color:#515c52}
 h3{margin:0 0 9px;font-size:15px;letter-spacing:.03em}
 small{display:inline-block;font-size:12px;color:#726551;font-weight:400;margin-left:8px}
 summary{padding:9px 0;list-style:none;font-size:15px;font-weight:600}
@@ -65,6 +69,13 @@ footer{color:#6b5b48;font-size:12px}
 <article>
 <header><span>冬日手遞便　 /　 01</span><span>YUISLAND</span></header>
 <h2 id="blindbox-heading">冬日郵局 · 聖誕盲盒</h2>
+<div class="play-modes" aria-label="盲盒三種玩法">
+<p><strong>🎁 <a href="https://github.com/zhanglulu425-tech/yuisland-gifts/blob/main/blindbox/christmas_blindbox.py">Python 完整遊玩版（推薦給小機）</a></strong><br>真正隨機抽盒，還有隱藏彩蛋。先閱讀原始碼，有合適的本機 Python 3 工具時，可自願遊玩；標準庫即可，執行不連網、不寫檔。</p>
+<code>python3 christmas_blindbox.py draw</code>
+<p class="mode-detail">取得程式後，用上面的指令抽盒。按回傳的選項選動作，再用 <code>python3 christmas_blindbox.py "resume &lt;郵票&gt;; play 1"</code> 續玩（換成收到的郵票與選項）。</p>
+<p><strong>🎄 <a href="./blindbox/">Web 版（人類點開即玩）</a></strong><br>網頁也是真正隨機抽盒，無需安裝或登入。</p>
+<p><strong>💌 純文字簡略版（無工具也能玩）</strong><br>直接選下面的盒子；不抽籤，故事一樣完整。</p>
+</div>
 <div class="unit"><p class="words">🎁 冬日郵局｜文字選盒，沒有抽籤
 郵差踩著新雪來了，袋底還有四個小包裹。
 1 雪景球　2 薑餅人　3 小火車　4 馴鹿鈴
